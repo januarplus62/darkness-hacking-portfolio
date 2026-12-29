@@ -3,50 +3,14 @@ import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from
 import { useReducedMotion, usePerformanceTier } from '../../hooks/useMediaQueries';
 import { rand, sleep } from '../../utils/random';
 
-const LOCAL_IMAGE = '/images/anonymous.jpg';
-
-/** Gambar hooded anonymous. Jika public/images/anonymous.jpg tersedia, itu yang dipakai; jika tidak, ilustrasi SVG. */
-function HoodedFigure({ onMissing }: { onMissing: () => void }) {
-  return (
-    <img
-      src={LOCAL_IMAGE}
-      alt=""
-      onError={onMissing}
-      className="h-full w-full object-cover opacity-80 mix-blend-screen"
-    />
-  );
-}
-
-function SvgHooded() {
-  return (
-    <svg viewBox="0 0 200 260" className="h-full w-full" aria-hidden="true">
-      <defs>
-        <radialGradient id="hood-glow" cx="50%" cy="40%" r="60%">
-          <stop offset="0%" stopColor="#00d4ff" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#000" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="hood-body" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#1a1a1a" />
-          <stop offset="100%" stopColor="#000" />
-        </linearGradient>
-      </defs>
-      <rect width="200" height="260" fill="url(#hood-glow)" />
-      <path d="M30 260 C30 190 55 150 100 140 C145 150 170 190 170 260 Z" fill="url(#hood-body)" stroke="#39ff14" strokeOpacity="0.35" />
-      <path d="M100 18 C56 18 40 60 40 105 C40 128 52 140 100 146 C148 140 160 128 160 105 C160 60 144 18 100 18 Z" fill="#050505" stroke="#39ff14" strokeOpacity="0.5" />
-      <path d="M68 86 C68 74 76 70 86 70 L114 70 C124 70 132 74 132 86 L130 124 C130 136 120 140 100 140 C80 140 70 136 70 124 Z" fill="#e8e8e8" opacity="0.92" />
-      <path d="M76 96 L94 98 L94 104 L80 104 Z M124 96 L106 98 L106 104 L120 104 Z" fill="#000" />
-      <path d="M86 118 Q100 124 114 118" fill="none" stroke="#000" strokeWidth="2" />
-      <path d="M100 150 L100 240" stroke="#00d4ff" strokeOpacity="0.25" strokeDasharray="4 6" />
-    </svg>
-  );
-}
+// Gambar anonymous: public/images/anonymous.svg (ilustrasi). Ganti file dengan nama yang sama untuk memakai foto.
+const FIGURE_IMAGE = '/images/anonymous.svg';
 
 /** Karakter berkerudung yang muncul sesekali dengan fade-in/out, glitch, dan parallax halus. */
 export function Anonymous() {
   const reduced = useReducedMotion();
   const tier = usePerformanceTier();
   const [visible, setVisible] = useState(false);
-  const [useSvg, setUseSvg] = useState(false);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 60, damping: 20 });
@@ -103,7 +67,8 @@ export function Anonymous() {
             transition={{ duration: 0.4, repeat: Infinity, repeatDelay: 1.6 }}
             className="h-full w-full"
           >
-            {useSvg ? <SvgHooded /> : <HoodedFigure onMissing={() => setUseSvg(true)} />}
+            <img src={FIGURE_IMAGE} alt="" className="h-full w-full object-contain opacity-80" />
+
           </motion.div>
         </motion.div>
       )}
