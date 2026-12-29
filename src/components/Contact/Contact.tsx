@@ -18,13 +18,13 @@ export function Contact() {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between gap-3 rounded border border-neon/15 px-4 py-3 text-[#e6ffe6] transition hover:border-neon hover:bg-neon/5 hover:text-neon hover:shadow-[0_0_14px_rgba(57,255,20,0.25)]"
+              className="group flex min-w-0 flex-col gap-1 rounded border border-neon/15 px-4 py-3 text-[#e6ffe6] transition hover:border-neon hover:bg-neon/5 hover:text-neon hover:shadow-[0_0_14px_rgba(57,255,20,0.25)] sm:flex-row sm:items-center sm:justify-between sm:gap-3"
             >
-              <span className="flex items-center gap-3">
-                <Icon size={15} className="text-neon" aria-hidden="true" />
+              <span className="flex min-w-0 items-start gap-3">
+                <Icon size={15} className="mt-0.5 shrink-0 text-neon" aria-hidden="true" />
                 {label}
               </span>
-              <span className="text-ash transition group-hover:text-neon">{href.replace('https://', '')}</span>
+              <span className="min-w-0 break-all pl-7 text-xs text-ash transition group-hover:text-neon sm:pl-0 sm:text-right">{href.replace('https://', '')}</span>
             </a>
           </li>
         ))}
