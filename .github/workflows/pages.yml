@@ -28,6 +28,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build:static
+        env:
+          # Token bawaan Actions: menghindari batas laju API untuk IP bersama. Tidak pernah masuk ke browser.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

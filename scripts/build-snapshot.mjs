@@ -1,11 +1,19 @@
 // Mengambil data GitHub saat build dan menyimpannya sebagai public/data/snapshot.json.
 // Dipakai untuk hosting statis (GitHub Pages): tidak ada backend, jadi data dibekukan saat build.
-import { writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
-import { syncSnapshot, describeSnapshot } from '../server/services/github.mjs';
+import { syncSnapshot, describeSnapshot, initCache } from '../server/services/github.mjs';
+import { config } from '../server/config.mjs';
 
 const out = resolve(dirname(fileURLToPath(import.meta.url)), '../public/data/snapshot.json');
+// Data terakhir yang sudah di-deploy dipakai sebagai cadangan jika sebuah sumber gagal.
+try {
+  await writeFile(config.cacheFile, await readFile(out, 'utf8'), 'utf8');
+} catch {
+  // belum ada snapshot sebelumnya
+}
+await initCache();
 const snapshot = await syncSnapshot();
 // Di mode statis, status "cached" berarti data tersimpan saat build, bukan streaming real-time.
 const meta = { ...describeSnapshot(snapshot), status: 'cached', stale: false, authenticated: false };
