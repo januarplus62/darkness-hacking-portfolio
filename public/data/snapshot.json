@@ -1,0 +1,1944 @@
+{
+  "fetchedAt": "2026-12-29T22:08:37.390Z",
+  "status": "live",
+  "errors": [],
+  "profile": {
+    "login": "januarplus62",
+    "name": "Januar",
+    "avatarUrl": "https://avatars.githubusercontent.com/u/218172947?v=4",
+    "bio": null,
+    "publicRepos": 8,
+    "followers": 0,
+    "following": 0,
+    "profileUrl": "https://github.com/januarplus62",
+    "createdAt": "2025-06-27T00:53:52Z"
+  },
+  "repos": {
+    "Nexus-Monitoring-Rumah": {
+      "name": "Nexus-Monitoring-Rumah",
+      "fullName": "januarplus62/Nexus-Monitoring-Rumah",
+      "description": "Dashboard pemantauan jaringan rumah: topologi, perangkat, Wi-Fi, CCTV, dan notifikasi Telegram.",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "watchers": 1,
+      "openIssues": 0,
+      "createdAt": "2026-12-15T23:57:30Z",
+      "updatedAt": "2026-12-27T21:45:25Z",
+      "pushedAt": "2026-12-26T18:27:54Z",
+      "topics": [
+        "cctv",
+        "dashboard",
+        "fastapi",
+        "indonesia",
+        "network-monitoring",
+        "network-topology",
+        "onvif",
+        "python",
+        "self-hosted",
+        "sqlite",
+        "tailscale",
+        "telegram-bot-2026",
+        "ubuntu"
+      ],
+      "license": "MIT License",
+      "defaultBranch": "main",
+      "url": "https://github.com/januarplus62/Nexus-Monitoring-Rumah",
+      "cloneUrl": "https://github.com/januarplus62/Nexus-Monitoring-Rumah.git",
+      "latestCommit": {
+        "sha": "5da6e72",
+        "message": "Update email address in README.md",
+        "date": "2026-12-26T18:27:54Z",
+        "author": "Januar",
+        "url": "https://github.com/januarplus62/Nexus-Monitoring-Rumah/commit/5da6e72a3d2ea91b83f89daeb83dce8ae8584044"
+      },
+      "readme": {
+        "overview": "NEXUS adalah sistem pemantauan jaringan lokal yang berjalan di satu server Ubuntu. Isinya:\n- pemantauan perangkat, Wi-Fi, traffic, ping, CCTV dan deteksi orang;\n- notifikasi Telegram;\n- laporan PDF/Excel/CSV;\n- berita Indonesia, lokasi dan cuaca BMKG.\nDashboard-nya real-time dan bisa dibuka dari HP atau laptop di mana saja. Jalur jarak jauh utamanya Tailscale, dengan\nZeroTier, WireGuard, Cloudflare Tunnel dan HTTPS langsung sebagai alternatif. Monitoring lokal tetap berjalan walau\ninternet atau VPN mati.\n**Teknologi:** Python 3.12+ · FastAPI/uvicorn · SQLite (WAL) · dashboard vanilla JS (tanpa build step, bisa dipasang\nsebagai aplikasi/PWA) · systemd.\n> Semua gambar di README ini diambil dari **instalasi demo dengan data fiktif** (perangkat 192.168.10.x, MAC\n> 02:00:…, lokasi \"Kantor Pusat (demo)\"). Berita dan cuaca pada gambar adalah data publik saat gambar diambil.\n---",
+        "features": "| Area | Yang dilakukan NEXUS |\n|---|---|\n| **Jaringan** | Scan otomatis perangkat di LAN (ARP + ping + TCP), vendor dari MAC, kategori, status online/offline, latensi, ping gateway |\n| **Topologi** | Peta jaringan interaktif Cyber Flow di Overview: Internet, router dan perangkat online, detail per perangkat |\n| **Perangkat** | Daftar, cari, beri nama, kategori, tandai \"dikenal\", rapikan daftar, export CSV, riwayat uptime per perangkat |\n| **Wi-Fi** | Sinyal, kanal, bitrate koneksi server dan daftar jaringan di sekitar |\n| **CCTV** | ONVIF/RTSP (H.264 & H.265), kredensial massal terenkripsi, live view lewat server, Video Wall, mode NOC/TV |\n| **Deteksi & Alarm Orang** | YOLOX-tiny di CPU server: kotak di sekitar orang, dan alarm + album foto ke Telegram pada jam yang diatur |\n| **Notifikasi** | Notification Center, aturan per kategori, kanal Telegram, webhook dan e-mail (SMTP), bot Telegram dengan perintah (/laporan, /speedtest, /wifi, …) |\n| **Laporan** | PDF / Excel / CSV dari riwayat database, laporan otomatis harian/mingguan ke Telegram |\n| **Berita Indonesia** | Agregator RSS 15 portal berita, kategori otomatis, breaking news ticker, pemantauan sumber |\n| **Lokasi & Cuaca** | Cuaca real-time (Open-Meteo), prakiraan BMKG per desa, peringatan dini BMKG, peta Leaflet/OSM |\n| **Remote Access** | Tailscale (utama), ZeroTier, WireGuard, Cloudflare Tunnel, HTTPS langsung, dengan pemeriksaan kesehatan tiap jalur |\n| **Keamanan** | Argon2id, sesi + CSRF, peran/hak akses, 2FA TOTP, rate limit, audit log, secret AES-256-GCM, Firewall Management |\n| **Keamanan Server** | Pantau SSH (brute-force, login root, IP baru), port terbuka, port scan, UFW, Fail2ban, koneksi, proses berat, integritas file, user/sudo, auditd/AIDE, checklist hardening — hanya memantau |\n| **Operasional** | systemd + watchdog, auto recovery, backup terverifikasi, System Health, logout otomatis setelah 30 menit tidak aktif |\n\n---",
+        "installation": "Satu perintah, `sudo bash setup.sh`, mengerjakan semuanya di Ubuntu 26.04: memeriksa server, menyalin NEXUS ke\n`/opt/nexus-network/nexus`, memasang paket, membuat database dan akun admin, lalu menyalakan NEXUS. Anda hanya menjawab\n`y` dan mengetik password admin.\n\n### Langkah 1 — Ambil kode NEXUS\nPilih salah satu. Kode boleh ditaruh di folder mana saja, termasuk folder home.\n\n**A. Dengan Git** (disarankan, supaya mudah diperbarui). Repository ini publik, jadi tidak perlu akun GitHub:\n```bash\nsudo apt update && sudo apt install -y git\ngit clone https://github.com/januarplus62/Nexus-Monitoring-Rumah.git nexus\ncd nexus\n```\n\n**B. Dengan ZIP atau flashdisk.** Di GitHub tekan **Code → Download ZIP**, salin ke server, lalu:\n```bash\nsudo apt update && sudo apt install -y unzip\nunzip Nexus-Monitoring-Rumah-main.zip\ncd Nexus-Monitoring-Rumah-main\n```\n\n### Langkah 2 — Lihat rencananya dulu (opsional)\n```bash\nbash setup.sh --dry-run\n```\nHanya memeriksa server dan menampilkan rencana. Tidak ada yang diubah.\n\n### Langkah 3 — Pasang\n```bash\nsudo bash setup.sh\n```\n1. Jawab `y` saat ditanya **Lanjutkan?**\n2. Ketik password untuk akun `admin` dua kali, minimal 12 karakter. Password tidak tampil saat diketik.\n3. Tunggu sampai muncul **NEXUS SIAP DIPAKAI**. Lamanya tergantung kecepatan internet.\n\n| Opsi | Kegunaan |\n|---|---|\n| `--admin NAMA` | username administrator selain `admin` |\n| `--target DIR` | folder pemasangan lain (bukan di `/home`) |\n| `--yes` | tanpa pertanyaan konfirmasi |\n| `--force-os` | lanjutkan di Ubuntu selain 26.04 (belum diuji) |\n\n`setup.sh` tidak mengubah firewall, router atau VPN, tidak menimpa NEXUS yang sudah ada, dan tidak menghapus data. Bila\nterhenti di tengah jalan, perbaiki penyebab yang ditampilkan lalu jalankan lagi.\n\n### Langkah 4 — Buka dashboard\nDemi keamanan, dashboard hanya bisa dibuka dari server itu sendiri sampai Anda mengatur akses lain.\n\n| Dari | Cara |\n|---|---|\n| Server itu sendiri | buka `http://127.0.0.1:8000/` |\n| Laptop di jaringan yang sama | jalankan `ssh -L 8000:127.0.0.1:8000 user@IP-SERVER`, biarkan terbuka, lalu buka `http://127.0.0.1:8000/` di laptop |\n| HP, atau dari mana saja | pasang Tailscale, lihat bagian opsional di bawah |\n\nLogin dengan akun dari langkah 3, lalu ikuti [Tutorial penggunaan pertama](#tutorial-penggunaan-pertama).\n\n### Menjalankan NEXUS\nNEXUS langsung berjalan setelah dipasang dan **menyala otomatis setiap server dihidupkan**.\n\n| Keperluan | Perintah |\n|---|---|\n| Melihat status | `systemctl status nexus` |\n| Menyalakan | `sudo systemctl start nexus` |\n| Mematikan | `sudo systemctl stop nexus` |\n| Memulai ulang | `sudo systemctl restart nexus` |\n| Melihat log langsung | `journalctl -u nexus -f` (keluar: Ctrl+C) |\n| Mengecek kesehatan | `/opt/nexus-network/nexus/scripts/health_check.sh` |\n\n### Bila ada masalah\n| Gejala | Solusi |\n|---|---|\n| `tidak bisa menghubungi pypi.org` | periksa internet server, lalu ulangi |\n| `NEXUS sudah terpasang` atau `sudah berisi file` | jalankan `sudo bash /opt/nexus-network/nexus/setup.sh` |\n| `port 8000 is already in use` | hentikan program yang memakainya; cari dengan `sudo ss -ltnp 'sport = :8000'` |\n| Dashboard tidak terbuka | lihat penyebabnya: `journalctl -u nexus -n 50` |\n| Lupa password admin | `cd /opt/nexus-network/nexus && sudo -u nexus .venv/bin/python -m security.manage reset-password admin` |\n\nMasalah lain: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) atau [laporkan kepada pembuatnya](#laporan-uji--bantuan). Rincian teknis: [docs/INSTALLATION.md](docs/INSTALLATION.md).\n\n> **Privasi:** setiap pemasangan berdiri sendiri, dengan database, akun dan kunci enkripsi baru. NEXUS di server lain tidak\n> bisa melihat server, perangkat, CCTV atau Wi-Fi Anda. Jangan membagikan folder `data/`, karena isinya database dan kunci Anda.\n\n> Perintah di bagian opsional berikut dijalankan dari folder NEXUS: `cd /opt/nexus-network/nexus`\n\n### Opsional (disarankan) — Akses dari HP/laptop lewat Tailscale\n```bash\nsudo scripts/install_tailscale.sh --userspace   # Tailscale khusus NEXUS (terpisah dari Tailscale sistem)\nsudo scripts/check_tailscale.sh                 # cek status (read-only)\n```\n1. Login ke akun Tailscale Anda saat diminta.\n2. Pasang aplikasi **Tailscale** di HP (Play Store / App Store) dan login ke tailnet yang sama.\n3. Buka `https://nexus-server.<tailnet-anda>.ts.net/` di browser HP. Sertifikatnya HTTPS asli dari Let's Encrypt.\n4. Di Chrome Android: menu ⋮ → **Tambahkan ke layar utama**, supaya NEXUS tampil seperti aplikasi.\n\nDetail ACL dan pemecahan masalah ada di [docs/TAILSCALE.md](docs/TAILSCALE.md) dan [docs/DASHBOARD.md](docs/DASHBOARD.md).\n\n### Opsional — Firewall Management\n```bash\nsudo scripts/install-firewall-helper.sh\n```\nPerintah ini memasang helper root kecil (`nexus-fw`) agar NEXUS bisa memblokir perangkat dari server. Penjelasan\nlengkapnya ada di [docs/FIREWALL.md](docs/FIREWALL.md).\n\n### Opsional — Keamanan Server\n```bash\nsudo scripts/install-security-helper.sh          # helper baca-saja nexus-sec (log SSH, UFW, Fail2ban, port)\nscripts/install-auditd-aide.sh --plan            # lihat rencana auditd + AIDE, lalu: sudo … --apply\n```\nKeduanya tidak mengubah sshd, UFW atau Fail2ban. Penjelasan lengkap ada di\n[docs/SERVER_SECURITY.md](docs/SERVER_SECURITY.md).\n\n---",
+        "technologies": null
+      }
+    },
+    "nexus-security": {
+      "name": "nexus-security",
+      "fullName": "januarplus62/nexus-security",
+      "description": "Akses SSH aman Windows ke Ubuntu lewat Tailscale: hardening, firewall, monitoring, dan rollback otomatis",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "watchers": 0,
+      "openIssues": 0,
+      "createdAt": "2026-12-29T03:03:04Z",
+      "updatedAt": "2026-12-29T03:04:01Z",
+      "pushedAt": "2026-12-29T03:07:20Z",
+      "topics": [],
+      "license": "MIT License",
+      "defaultBranch": "main",
+      "url": "https://github.com/januarplus62/nexus-security",
+      "cloneUrl": "https://github.com/januarplus62/nexus-security.git",
+      "latestCommit": {
+        "sha": "9cb779c",
+        "message": "Tambahkan lisensi MIT",
+        "date": "2026-12-29T03:07:19Z",
+        "author": "januarplus62",
+        "url": "https://github.com/januarplus62/nexus-security/commit/9cb779ca16c9fa3f9a156519c44cf975e9fbfc77"
+      },
+      "readme": {
+        "overview": "Kumpulan skrip untuk mengamankan akses SSH dari **Windows** ke **Ubuntu Server** tanpa membuka port SSH ke internet\ndan tanpa password. Dilengkapi firewall, Fail2ban, monitoring, alert Telegram, dan rollback otomatis.\n> [!NOTE]\n> Semua nilai seperti `<USER_SERVER>` dan `100.x.y.z` adalah placeholder. Ganti dengan milik Anda sendiri.",
+        "features": "- **Hanya public key Ed25519.** Login password dan root ditolak pada profil `final`.\n- **Port 22 tertutup** di semua antarmuka jaringan. SSH hanya masuk lewat Tailscale.\n- **Rollback otomatis** 10 menit untuk setiap perubahan SSH atau firewall yang tidak dikonfirmasi.\n- **Monitoring tiap menit:** login, brute-force, perubahan konfigurasi, perangkat baru di tailnet.\n- **Alert Telegram** dengan antrean kirim ulang hingga 24 jam bila internet terputus.\n- **Backup dan audit harian**, dengan 12 pengujian keamanan.",
+        "installation": "![Delapan langkah instalasi dari preflight sampai verifikasi](docs/images/alur-instalasi.svg)\n\n### 0. Siapkan proyek dan Tailscale\n```bash\ngit clone https://github.com/<USERNAME>/<REPOSITORY>.git\ncd <REPOSITORY>\n```\n\nProyek ini memakai Tailscale mode **userspace** dalam service bernama `nexus-tailscaled`. Mode ini meneruskan koneksi ke\n`127.0.0.1:22`, dan itulah sebabnya sshd cukup menerima login dari loopback. Bila service itu belum ada, pasang\n[Tailscale](https://tailscale.com/download/linux), lalu buat `/etc/systemd/system/nexus-tailscaled.service`:\n\n```ini\n[Unit]\nDescription=Tailscale userspace untuk NEXUS Security\nAfter=network-online.target\nWants=network-online.target\n\n[Service]\nStateDirectory=nexus-tailscale\nRuntimeDirectory=nexus-tailscale\nExecStart=/usr/sbin/tailscaled --tun=userspace-networking --statedir=/var/lib/nexus-tailscale --socket=/run/nexus-tailscale/tailscaled.sock\nRestart=on-failure\n\n[Install]\nWantedBy=multi-user.target\n```\n\nTambahkan `tag:nexus` ke `tagOwners` di admin console Tailscale (contoh: `config/tailscale-acl.hujson`), lalu hubungkan server:\n\n```bash\nsudo systemctl daemon-reload\nsudo systemctl enable --now nexus-tailscaled\nsudo tailscale --socket=/run/nexus-tailscale/tailscaled.sock up --advertise-tags=tag:nexus\nsudo tailscale --socket=/run/nexus-tailscale/tailscaled.sock ip -4\n```\n\n### 1. Isi konfigurasi dan jalankan preflight\nEdit `config/nexus-security.conf`:\n\n| Variabel | Isi |\n|---|---|\n| `SSH_USER` | User Linux yang boleh login, `<USER_SERVER>` |\n| `LAN_CIDR` | Jaringan lokal, misalnya `192.168.1.0/24` |\n| `NEXUS_TS_SOCKET` | Lokasi socket, misalnya `/run/nexus-tailscale/tailscaled.sock` |\n| `NEXUS_TS_IP` | IP Tailscale server, `100.x.y.z` |\n| `WINDOWS_TS_IP` | IP Tailscale laptop (boleh dikosongkan sampai langkah 5) |\n| `UFW_SERVICE_ALLOW` | Layanan lain yang harus tetap bisa diakses, format `PORT/PROTO@SUMBER:LABEL` |\n\n> [!IMPORTANT]\n> Isi `UFW_SERVICE_ALLOW` dengan teliti. Firewall akan menolak semua koneksi masuk yang tidak terdaftar.\n\nLalu periksa kondisi server. Perintah ini tidak mengubah apa pun:\n\n```bash\nsudo ./install.sh preflight\n```\n\n### 2. Pasang komponen dasar\n```bash\nsudo ./install.sh base\n```\n\nPerintah ini memasang file ke `/opt/nexus-security`, Fail2ban, monitor, dan timer. Aturan SSH dan UFW belum disentuh.\nSetelah ini, konfigurasi yang dipakai adalah `/opt/nexus-security/config/nexus-security.conf`.\n\n### 3. SSH profil transition\nHardening diterapkan, tetapi password masih diterima sebagai cadangan.\n\n```bash\nsudo /opt/nexus-security/scripts/apply_ssh.sh transition\n```\n\nBuka terminal **baru** dan uji login. Jika berhasil:\n\n```bash\nsudo /opt/nexus-security/scripts/confirm.sh\n```\n\n### 4. Firewall profil transition\nUFW harus sudah aktif. Jika belum, izinkan SSH dan layanan lain yang Anda pakai terlebih dahulu, baru aktifkan:\n\n```bash\nsudo ufw allow from 192.168.1.0/24 to any port 22 proto tcp\nsudo ufw enable\n```\n\nTerapkan profil, uji login baru dari LAN, lalu konfirmasi:\n\n```bash\nsudo /opt/nexus-security/scripts/apply_firewall.sh transition\nsudo /opt/nexus-security/scripts/confirm.sh\n```\n\nJika kebijakan bawaan UFW belum `deny`, skrip berhenti dan menampilkan layanan yang akan terdampak. Lengkapi\n`UFW_SERVICE_ALLOW`, lalu ulangi dengan `--allow-default-deny`.\n\n### 5. Siapkan Windows dan pasang key\n**Di server**, ambil host key dan fingerprint-nya:\n\n```bash\ncut -d' ' -f1,2 /etc/ssh/ssh_host_ed25519_key.pub\nssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub\n```\n\n**Di Windows**, login ke Tailscale, lalu jalankan di PowerShell biasa dari folder proyek:\n\n```powershell\npowershell -ExecutionPolicy Bypass -File .\\windows\\Setup-NexusSSH.ps1 `\n  -ServerTailscaleIP \"100.x.y.z\" `\n  -ServerUser \"<USER_SERVER>\" `\n  -ServerHostKey \"ssh-ed25519 <HOST_KEY_SERVER>\" `\n  -ExpectedFingerprint \"SHA256:<FINGERPRINT_SERVER>\"\n```\n\nBuat passphrase yang kuat saat diminta. Skrip akan menampilkan **public key** dan IP Tailscale laptop.\n\n**Di admin console Tailscale**, gabungkan `config/tailscale-acl.hujson` ke policy Anda dan ganti IP di dalamnya. Pastikan\ntidak ada aturan lain yang membuka port 22 untuk semua perangkat.\n\n**Di server**, pasang public key dan isi `WINDOWS_TS_IP`:\n\n```bash\n/opt/nexus-security/scripts/add_authorized_key.sh 'ssh-ed25519 <PUBLIC_KEY_LAPTOP> laptop'\nsudoedit /opt/nexus-security/config/nexus-security.conf\n```\n\n**Di Windows**, uji login:\n\n```powershell\nssh nexus-server\n```\n\n> [!CAUTION]\n> Jangan pernah mengirim atau mengunggah `id_ed25519` (tanpa `.pub`) maupun file `.ppk`. Itu adalah private key.\n\n### 6. SSH profil final\nLanjutkan hanya jika `ssh nexus-server` sudah berhasil. Skrip juga menolak berjalan bila belum menemukan login key yang sukses.\n\n```bash\nsudo /opt/nexus-security/scripts/apply_ssh.sh final\n```\n\nUji login baru dari Windows, lalu:\n\n```bash\nsudo /opt/nexus-security/scripts/confirm.sh\n```\n\n### 7. Firewall profil final\n```bash\nsudo /opt/nexus-security/scripts/apply_firewall.sh final\n```\n\nUji login baru dari Windows sekali lagi, lalu:\n\n```bash\nsudo /opt/nexus-security/scripts/confirm.sh\n```\n\nHapus aturan sementara yang Anda buat sendiri di langkah 4, jika masih ada:\n\n```bash\nsudo ufw delete allow from 192.168.1.0/24 to any port 22 proto tcp\n```\n\n### 8. Alert Telegram dan verifikasi\nBuat bot lewat [@BotFather](https://t.me/BotFather), lalu isi `TELEGRAM_BOT_TOKEN` dan `TELEGRAM_CHAT_ID`:\n\n```bash\nsudoedit /opt/nexus-security/config/alerts.env\nsudo /opt/nexus-security/alerts/telegram_alert.py --test\n```\n\nTerakhir, periksa hasilnya:\n\n```bash\nsudo /opt/nexus-security/scripts/health_check.sh\nsudo /opt/nexus-security/scripts/security_audit.py\n```\n\n![Contoh keluaran health check dengan semua pemeriksaan PASS](docs/images/health-check.svg)",
+        "technologies": null
+      }
+    }
+  },
+  "contributions": {
+    "source": "public-html",
+    "total": 60,
+    "days": [
+      {
+        "date": "2025-12-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2025-12-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2025-12-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2025-12-31",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-01",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-02",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-03",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-04",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-07",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-08",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-09",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-10",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-12",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-14",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-15",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-16",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-17",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-18",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-19",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-21",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-23",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-25",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-26",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-01-31",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-01",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-02",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-03",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-04",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-07",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-08",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-09",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-10",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-12",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-14",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-15",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-16",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-17",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-18",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-19",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-21",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-23",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-25",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-26",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-02-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-01",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-02",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-03",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-04",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-07",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-08",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-09",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-10",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-12",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-14",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-15",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-16",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-17",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-18",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-19",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-21",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-23",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-25",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-26",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-03-31",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-01",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-02",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-03",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-04",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-07",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-08",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-09",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-10",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-12",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-14",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-15",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-16",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-17",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-18",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-19",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-21",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-23",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-25",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-26",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-04-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-01",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-02",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-03",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-04",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-07",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-08",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-09",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-10",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-12",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-14",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-15",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-16",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-17",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-18",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-19",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-21",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-23",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-25",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-26",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-05-31",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-01",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-02",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-03",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-04",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-07",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-08",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-09",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-10",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-12",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-14",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-15",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-16",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-17",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-18",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-19",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-21",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-23",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-25",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-26",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-01",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-02",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-03",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-04",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-07",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-08",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-09",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-10",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-12",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-14",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-15",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-16",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-17",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-18",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-19",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-21",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-23",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-25",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-26",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-31",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-01",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-02",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-03",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-04",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-07",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-08",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-09",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-10",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-12",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-14",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-15",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-16",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-17",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-18",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-19",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-21",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-23",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-25",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-26",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-31",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-01",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-02",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-03",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-04",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-07",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-08",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-09",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-10",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-12",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-14",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-15",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-16",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-17",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-18",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-19",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-21",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-23",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-25",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-26",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-01",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-02",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-03",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-04",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-07",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-08",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-09",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-10",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-12",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-14",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-15",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-16",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-17",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-18",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-19",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-21",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-23",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-25",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-26",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-31",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-01",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-02",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-03",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-04",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-07",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-08",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-09",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-10",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-12",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-14",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-15",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-16",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-17",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-18",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-19",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-21",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-23",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-25",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-26",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-01",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-02",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-03",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-04",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-07",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-08",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-09",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-10",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-12",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-14",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-15",
+        "count": 1,
+        "level": 1
+      },
+      {
+        "date": "2026-12-16",
+        "count": 1,
+        "level": 1
+      },
+      {
+        "date": "2026-12-17",
+        "count": 4,
+        "level": 2
+      },
+      {
+        "date": "2026-12-18",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-19",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-21",
+        "count": 10,
+        "level": 4
+      },
+      {
+        "date": "2026-12-22",
+        "count": 2,
+        "level": 1
+      },
+      {
+        "date": "2026-12-23",
+        "count": 4,
+        "level": 2
+      },
+      {
+        "date": "2026-12-24",
+        "count": 6,
+        "level": 3
+      },
+      {
+        "date": "2026-12-25",
+        "count": 9,
+        "level": 4
+      },
+      {
+        "date": "2026-12-26",
+        "count": 7,
+        "level": 4
+      },
+      {
+        "date": "2026-12-27",
+        "count": 9,
+        "level": 4
+      },
+      {
+        "date": "2026-12-28",
+        "count": 3,
+        "level": 2
+      },
+      {
+        "date": "2026-12-29",
+        "count": 4,
+        "level": 2
+      }
+    ]
+  },
+  "meta": {
+    "status": "cached",
+    "lastSynchronized": "2026-12-29T22:08:37.390Z",
+    "cacheAgeSeconds": 0,
+    "stale": false,
+    "contributionSource": "public-html",
+    "authenticated": false,
+    "errors": []
+  }
+}
