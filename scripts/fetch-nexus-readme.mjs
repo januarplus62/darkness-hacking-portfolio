@@ -12,9 +12,14 @@ try {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const text = await res.text();
   if (text.trim().length < 1000) throw new Error('isi README terlalu pendek');
+  // masked dibentuk di bawah sebelum ditulis
   await mkdir(dirname(out), { recursive: true });
-  await writeFile(out, text, 'utf8');
-  console.log(`README NEXUS disalin: ${text.length} karakter`);
+  // Penyamaran port dan path instalasi (sama dengan src/nexus/mask.ts). Salinan publik tidak boleh memuatnya.
+  const masked = text
+    .replace(/\/opt\/nexus-network\/nexus/g, '[FOLDER-NEXUS]')
+    .replace(/\b8000\b/g, '[PORT]');
+  await writeFile(out, masked, 'utf8');
+  console.log(`README NEXUS disalin dan disamarkan: ${masked.length} karakter`);
 } catch (err) {
   try {
     await access(out);

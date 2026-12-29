@@ -255,7 +255,7 @@ PyYAML, OpenCV (deteksi orang), reportlab dan xlsxwriter (laporan). Semuanya dip
 ## TUTORIAL PENGINSTALAN & MENJALANKANNYA
 
 Satu perintah, `sudo bash setup.sh`, mengerjakan semuanya di Ubuntu 26.04: memeriksa server, menyalin NEXUS ke
-`/opt/nexus-network/nexus`, memasang paket, membuat database dan akun admin, lalu menyalakan NEXUS. Anda hanya menjawab
+`[FOLDER-NEXUS]`, memasang paket, membuat database dan akun admin, lalu menyalakan NEXUS. Anda hanya menjawab
 `y` dan mengetik password admin.
 
 ### Langkah 1 — Ambil kode NEXUS
@@ -304,8 +304,8 @@ Demi keamanan, dashboard hanya bisa dibuka dari server itu sendiri sampai Anda m
 
 | Dari | Cara |
 |---|---|
-| Server itu sendiri | buka `http://127.0.0.1:8000/` |
-| Laptop di jaringan yang sama | jalankan `ssh -L 8000:127.0.0.1:8000 user@IP-SERVER`, biarkan terbuka, lalu buka `http://127.0.0.1:8000/` di laptop |
+| Server itu sendiri | buka `http://127.0.0.1:[PORT]/` |
+| Laptop di jaringan yang sama | jalankan `ssh -L [PORT]:127.0.0.1:[PORT] user@IP-SERVER`, biarkan terbuka, lalu buka `http://127.0.0.1:[PORT]/` di laptop |
 | HP, atau dari mana saja | pasang Tailscale, lihat bagian opsional di bawah |
 
 Login dengan akun dari langkah 3, lalu ikuti [Tutorial penggunaan pertama](#tutorial-penggunaan-pertama).
@@ -320,23 +320,23 @@ NEXUS langsung berjalan setelah dipasang dan **menyala otomatis setiap server di
 | Mematikan | `sudo systemctl stop nexus` |
 | Memulai ulang | `sudo systemctl restart nexus` |
 | Melihat log langsung | `journalctl -u nexus -f` (keluar: Ctrl+C) |
-| Mengecek kesehatan | `/opt/nexus-network/nexus/scripts/health_check.sh` |
+| Mengecek kesehatan | `[FOLDER-NEXUS]/scripts/health_check.sh` |
 
 ### Bila ada masalah
 | Gejala | Solusi |
 |---|---|
 | `tidak bisa menghubungi pypi.org` | periksa internet server, lalu ulangi |
-| `NEXUS sudah terpasang` atau `sudah berisi file` | jalankan `sudo bash /opt/nexus-network/nexus/setup.sh` |
-| `port 8000 is already in use` | hentikan program yang memakainya; cari dengan `sudo ss -ltnp 'sport = :8000'` |
+| `NEXUS sudah terpasang` atau `sudah berisi file` | jalankan `sudo bash [FOLDER-NEXUS]/setup.sh` |
+| `port [PORT] is already in use` | hentikan program yang memakainya; cari dengan `sudo ss -ltnp 'sport = :[PORT]'` |
 | Dashboard tidak terbuka | lihat penyebabnya: `journalctl -u nexus -n 50` |
-| Lupa password admin | `cd /opt/nexus-network/nexus && sudo -u nexus .venv/bin/python -m security.manage reset-password admin` |
+| Lupa password admin | `cd [FOLDER-NEXUS] && sudo -u nexus .venv/bin/python -m security.manage reset-password admin` |
 
 Masalah lain: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) atau [laporkan kepada pembuatnya](#laporan-uji--bantuan). Rincian teknis: [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
 > **Privasi:** setiap pemasangan berdiri sendiri, dengan database, akun dan kunci enkripsi baru. NEXUS di server lain tidak
 > bisa melihat server, perangkat, CCTV atau Wi-Fi Anda. Jangan membagikan folder `data/`, karena isinya database dan kunci Anda.
 
-> Perintah di bagian opsional berikut dijalankan dari folder NEXUS: `cd /opt/nexus-network/nexus`
+> Perintah di bagian opsional berikut dijalankan dari folder NEXUS: `cd [FOLDER-NEXUS]`
 
 ### Opsional (disarankan) — Akses dari HP/laptop lewat Tailscale
 ```bash
@@ -505,7 +505,7 @@ memasang atau me-restart apa pun dan tidak butuh sudo. Opsi: `--offline`, `--wit
 
 **Update ke versi baru:**
 ```bash
-cd /opt/nexus-network/nexus && git pull
+cd [FOLDER-NEXUS] && git pull
 sudo scripts/install.sh          # memasang dependensi baru dan migrasi database bila ada
 sudo systemctl restart nexus     # lalu tekan Ctrl+F5 di browser
 ```
