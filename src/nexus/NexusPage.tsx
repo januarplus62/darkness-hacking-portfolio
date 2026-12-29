@@ -77,9 +77,9 @@ function Header() {
         <a href="/" className="font-display text-sm font-bold tracking-[0.2em] text-neon glow-text">
           DH<span className="text-electric">//</span>JANUAR
         </a>
-        <ul className="glass flex items-center gap-1 overflow-x-auto rounded-full px-2 py-1">
+        <ul className="glass flex items-center gap-1 rounded-full px-2 py-1">
           {links.map((l) => (
-            <li key={l.label}>
+            <li key={l.label} className={l.label === 'PROJECTS' || l.label === 'CONTACT' ? 'hidden md:block' : undefined}>
               <a href={l.href} className="block whitespace-nowrap rounded-full px-3 py-1.5 font-mono text-xs tracking-wider text-ash transition hover:text-neon hover:shadow-[0_0_12px_rgba(57,255,20,0.4)]">
                 {l.label}
               </a>
