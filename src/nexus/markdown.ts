@@ -1,4 +1,5 @@
 import { marked } from 'marked';
+import { maskSensitive } from './mask';
 import DOMPurify from 'dompurify';
 import hljs from 'highlight.js/lib/core';
 import bash from 'highlight.js/lib/languages/bash';
@@ -49,7 +50,7 @@ export function slugify(text: string): string {
  * Isi README tidak diubah maknanya.
  */
 export function renderDoc(markdown: string): RenderedDoc {
-  const raw = marked.parse(markdown, { async: false }) as string;
+  const raw = marked.parse(maskSensitive(markdown), { async: false }) as string;
   const clean = DOMPurify.sanitize(raw);
   const doc = new DOMParser().parseFromString(`<div id="doc-root">${clean}</div>`, 'text/html');
   const root = doc.getElementById('doc-root');
