@@ -114,6 +114,12 @@ function Shell() {
             <p className="mt-4 font-mono text-[11px] text-ash">
               Klik kartu untuk detail lengkap. Data dibaca dari GitHub API dan README asli. Nilai yang tidak tersedia ditulis {NOT_AVAILABLE}.
             </p>
+            <a
+              href="/nexus-monitoring-rumah/"
+              className="mt-6 inline-flex items-center gap-2 rounded border border-neon/60 px-5 py-2.5 font-mono text-xs tracking-widest text-neon transition hover:bg-neon/10"
+            >
+              HALAMAN NEXUS MONITORING RUMAH →
+            </a>
           </div>
         </section>
 

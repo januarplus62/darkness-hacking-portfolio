@@ -16,11 +16,14 @@
     "test": "vitest run",
     "preview": "vite preview",
     "snapshot": "node scripts/build-snapshot.mjs",
-    "build:static": "node scripts/build-snapshot.mjs && tsc -b && vite build --mode static"
+    "build:static": "node scripts/build-snapshot.mjs && node scripts/fetch-nexus-readme.mjs && tsc -b && vite build --mode static"
   },
   "dependencies": {
+    "dompurify": "^3.5.2",
     "framer-motion": "^15.0.3",
+    "highlight.js": "^11.13.0",
     "lucide-react": "^1.96.0",
+    "marked": "^18.4.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

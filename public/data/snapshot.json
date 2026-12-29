@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-29T22:31:15.823Z",
+  "fetchedAt": "2026-12-29T22:59:18.291Z",
   "status": "live",
   "errors": [],
   "profile": {
@@ -25,7 +25,7 @@
       "openIssues": 0,
       "createdAt": "2026-12-15T23:57:30Z",
       "updatedAt": "2026-12-27T21:45:25Z",
-      "pushedAt": "2026-12-26T18:27:54Z",
+      "pushedAt": "2026-12-29T22:44:39Z",
       "topics": [
         "cctv",
         "dashboard",
@@ -46,11 +46,11 @@
       "url": "https://github.com/januarplus62/Nexus-Monitoring-Rumah",
       "cloneUrl": "https://github.com/januarplus62/Nexus-Monitoring-Rumah.git",
       "latestCommit": {
-        "sha": "5da6e72",
-        "message": "Update email address in README.md",
-        "date": "2026-12-26T18:27:54Z",
+        "sha": "11a65cc",
+        "message": "Change email contact for issue reporting",
+        "date": "2026-12-29T22:44:38Z",
         "author": "Januar",
-        "url": "https://github.com/januarplus62/Nexus-Monitoring-Rumah/commit/5da6e72a3d2ea91b83f89daeb83dce8ae8584044"
+        "url": "https://github.com/januarplus62/Nexus-Monitoring-Rumah/commit/11a65cc7597d76b172a49a172c1c85a11b0a3e25"
       },
       "readme": {
         "overview": "NEXUS adalah sistem pemantauan jaringan lokal yang berjalan di satu server Ubuntu. Isinya:\n- pemantauan perangkat, Wi-Fi, traffic, ping, CCTV dan deteksi orang;\n- notifikasi Telegram;\n- laporan PDF/Excel/CSV;\n- berita Indonesia, lokasi dan cuaca BMKG.\nDashboard-nya real-time dan bisa dibuka dari HP atau laptop di mana saja. Jalur jarak jauh utamanya Tailscale, dengan\nZeroTier, WireGuard, Cloudflare Tunnel dan HTTPS langsung sebagai alternatif. Monitoring lokal tetap berjalan walau\ninternet atau VPN mati.\n**Teknologi:** Python 3.12+ · FastAPI/uvicorn · SQLite (WAL) · dashboard vanilla JS (tanpa build step, bisa dipasang\nsebagai aplikasi/PWA) · systemd.\n> Semua gambar di README ini diambil dari **instalasi demo dengan data fiktif** (perangkat 192.168.10.x, MAC\n> 02:00:…, lokasi \"Kantor Pusat (demo)\"). Berita dan cuaca pada gambar adalah data publik saat gambar diambil.\n---",
@@ -1934,7 +1934,7 @@
   },
   "meta": {
     "status": "cached",
-    "lastSynchronized": "2026-12-29T22:31:15.823Z",
+    "lastSynchronized": "2026-12-29T22:59:18.291Z",
     "cacheAgeSeconds": 0,
     "stale": false,
     "contributionSource": "public-html",

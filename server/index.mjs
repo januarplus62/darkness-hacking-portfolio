@@ -20,6 +20,7 @@ const MIME = {
   '.mp3': 'audio/mpeg',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
+  '.md': 'text/markdown; charset=utf-8',
 };
 
 const distRoot = resolve(fileURLToPath(config.distDir)); // tanpa trailing slash
