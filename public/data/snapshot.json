@@ -1,10 +1,7 @@
 {
-  "fetchedAt": "2026-12-29T23:08:20.193Z",
-  "status": "partial",
-  "errors": [
-    "GitHub /repos/januarplus62/nexus-security -> HTTP 403",
-    "GitHub /users/januarplus62 -> HTTP 403"
-  ],
+  "fetchedAt": "2026-12-29T23:33:44.830Z",
+  "status": "live",
+  "errors": [],
   "profile": {
     "login": "januarplus62",
     "name": "Januar",
@@ -1937,14 +1934,11 @@
   },
   "meta": {
     "status": "cached",
-    "lastSynchronized": "2026-12-29T23:08:20.193Z",
+    "lastSynchronized": "2026-12-29T23:33:44.830Z",
     "cacheAgeSeconds": 0,
     "stale": false,
     "contributionSource": "public-html",
     "authenticated": false,
-    "errors": [
-      "GitHub /repos/januarplus62/nexus-security -> HTTP 403",
-      "GitHub /users/januarplus62 -> HTTP 403"
-    ]
+    "errors": []
   }
 }
