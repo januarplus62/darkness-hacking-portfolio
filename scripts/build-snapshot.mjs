@@ -18,5 +18,9 @@ const snapshot = await syncSnapshot();
 // Di mode statis, status "cached" berarti data tersimpan saat build, bukan streaming real-time.
 const meta = { ...describeSnapshot(snapshot), status: 'cached', stale: false, authenticated: false };
 await mkdir(dirname(out), { recursive: true });
-await writeFile(out, JSON.stringify({ ...snapshot, meta }, null, 2), 'utf8');
+// Penyamaran port dan path instalasi NEXUS (sama dengan src/nexus/mask.ts). Snapshot publik tidak boleh memuatnya.
+const publicJson = JSON.stringify({ ...snapshot, meta }, null, 2)
+  .replace(/\/opt\/nexus-network\/nexus/g, '[FOLDER-NEXUS]')
+  .replace(/\b8000\b/g, '[PORT]');
+await writeFile(out, publicJson, 'utf8');
 console.log(`snapshot ditulis: ${out} (sumber kontribusi: ${snapshot.contributions?.source ?? 'tidak ada'}, error: ${snapshot.errors.length})`);
