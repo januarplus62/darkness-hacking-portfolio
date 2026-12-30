@@ -121,3 +121,67 @@
   box-shadow: 0 0 22px rgba(57, 255, 20, 0.12);
 }
 .nexus-prose hr { border: 0; border-top: 1px solid rgba(57, 255, 20, 0.15); margin: 2rem 0; }
+
+/* Efek glitch judul: sentakan 0,6 detik, lalu jeda 3 detik, berulang terus. */
+.glitch {
+  position: relative;
+  animation: glitch-jitter 3.6s infinite;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.glitch::before {
+  color: #ff2e63;
+  animation: glitch-slice-a 3.6s infinite;
+}
+.glitch::after {
+  color: #00f0ff;
+  animation: glitch-slice-b 3.6s infinite;
+}
+@keyframes glitch-jitter {
+  0%, 16.67%, 100% { transform: translate(0, 0); }
+  1.67% { transform: translate(-3px, 1px); }
+  3.33% { transform: translate(4px, -1px); }
+  5% { transform: translate(0, 0); }
+  6.67% { transform: translate(-2px, 0); }
+  8.33% { transform: translate(3px, 1px); }
+  10% { transform: translate(0, 0); }
+  11.67% { transform: translate(-4px, 0); }
+  13.33% { transform: translate(2px, -1px); }
+  15% { transform: translate(0, 0); }
+}
+@keyframes glitch-slice-a {
+  0%, 100% { opacity: 0; transform: translate(0, 0); clip-path: inset(0 0 100% 0); }
+  1.67% { opacity: 0.9; transform: translate(-5px, 0); clip-path: inset(8% 0 62% 0); }
+  3.33% { opacity: 0.9; transform: translate(6px, 0); clip-path: inset(48% 0 22% 0); }
+  5% { opacity: 0; }
+  6.67% { opacity: 0.9; transform: translate(-3px, 0); clip-path: inset(74% 0 4% 0); }
+  8.33% { opacity: 0.9; transform: translate(4px, 0); clip-path: inset(30% 0 46% 0); }
+  10% { opacity: 0; }
+  11.67% { opacity: 0.9; transform: translate(-6px, 0); clip-path: inset(60% 0 14% 0); }
+  13.33% { opacity: 0.9; transform: translate(5px, 0); clip-path: inset(18% 0 70% 0); }
+  15% { opacity: 0; }
+  16.67% { opacity: 0; }
+}
+@keyframes glitch-slice-b {
+  0%, 100% { opacity: 0; transform: translate(0, 0); clip-path: inset(0 0 100% 0); }
+  1.67% { opacity: 0.9; transform: translate(5px, 0); clip-path: inset(55% 0 20% 0); }
+  3.33% { opacity: 0.9; transform: translate(-6px, 0); clip-path: inset(12% 0 66% 0); }
+  5% { opacity: 0; }
+  6.67% { opacity: 0.9; transform: translate(4px, 0); clip-path: inset(38% 0 40% 0); }
+  8.33% { opacity: 0.9; transform: translate(-5px, 0); clip-path: inset(80% 0 2% 0); }
+  10% { opacity: 0; }
+  11.67% { opacity: 0.9; transform: translate(6px, 0); clip-path: inset(25% 0 55% 0); }
+  13.33% { opacity: 0.9; transform: translate(-4px, 0); clip-path: inset(66% 0 16% 0); }
+  15% { opacity: 0; }
+  16.67% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glitch, .glitch::before, .glitch::after { animation: none; }
+  .glitch::before, .glitch::after { opacity: 0; }
+}

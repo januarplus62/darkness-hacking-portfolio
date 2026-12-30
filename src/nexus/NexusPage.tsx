@@ -133,7 +133,8 @@ function ProjectSection({ repo }: { repo: RepositoryData | null }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="mt-3 text-center font-display text-4xl font-black tracking-wider text-white md:text-6xl"
+          className="glitch mt-3 text-center font-display text-4xl font-black tracking-wider text-white md:text-6xl"
+          data-text="NEXUS MONITORING RUMAH"
         >
           NEXUS <span className="text-neon glow-text">MONITORING RUMAH</span>
         </motion.h1>
@@ -193,6 +194,14 @@ function TableOfContents({ toc, active }: { toc: RenderedDoc['toc']; active: str
 }
 
 function Documentation({ state }: { state: DocState }) {
+  // Judul markdown dirender sebagai HTML mentah, jadi efek glitch dipasang setelah dokumen tampil.
+  useEffect(() => {
+    if (state.status !== 'ok') return;
+    document.querySelectorAll<HTMLElement>('.nexus-prose h1').forEach((h) => {
+      h.classList.add('glitch');
+      h.setAttribute('data-text', h.textContent ?? '');
+    });
+  }, [state]);
   const ids = useMemo(() => (state.status === 'ok' ? state.doc.toc.map((t) => t.id) : []), [state]);
   const active = useActiveSection(ids);
 
