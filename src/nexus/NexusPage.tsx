@@ -133,7 +133,7 @@ function ProjectSection({ repo }: { repo: RepositoryData | null }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="mt-3 font-display text-4xl font-black tracking-wider text-white md:text-6xl"
+          className="mt-3 text-center font-display text-4xl font-black tracking-wider text-white md:text-6xl"
         >
           NEXUS <span className="text-neon glow-text">MONITORING RUMAH</span>
         </motion.h1>
