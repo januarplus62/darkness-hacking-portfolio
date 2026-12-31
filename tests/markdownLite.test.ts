@@ -43,4 +43,12 @@ describe('MarkdownLite', () => {
     expect(out).not.toMatch(/href|src|javascript:|data:/);
     expect(out).toContain('klik');
   });
+  it('mengubah daftar bernomor, termasuk sambungan baris dan nomor awal', () => {
+    const out = html('Langkah:\n1. Satu\n   lanjutan\n2. **Dua**\n\nJeda\n\n3. Tiga');
+    expect(out.match(/<ol /g)).toHaveLength(2);
+    expect(out.match(/<li /g)).toHaveLength(3);
+    expect(out).toContain('Satu lanjutan</li>');
+    expect(out).toContain('start="3"');
+    expect(html('Dirilis tahun\n2026. Selesai')).not.toContain('<ol');
+  });
 });

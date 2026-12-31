@@ -3,6 +3,9 @@ import { Fragment, type ReactNode } from 'react';
 const HR = /^\s*([-*_])(\s*\1){2,}\s*$/;
 const TABLE_DIVIDER = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
 
+/** Butir bernomor "1. isi" atau "1) isi". Di tengah paragraf hanya angka 1 yang memulai daftar, seperti di GitHub. */
+const ORDERED = /^\s*(\d{1,9})[.)]\s+(.*)$/;
+
 /** Tabel = baris berisi "|" yang langsung diikuti baris pemisah seperti |---|---|. */
 function isTableStart(lines: string[], i: number): boolean {
   const next = lines[i + 1] ?? '';
@@ -128,6 +131,29 @@ export function MarkdownLite({ source, repo }: { source: string; repo?: Markdown
       );
       continue;
     }
+    const ordered = ORDERED.exec(line);
+    if (ordered) {
+      const items: string[] = [];
+      while (i < lines.length) {
+        const current = lines[i] ?? '';
+        const item = ORDERED.exec(current);
+        if (item) items.push(item[2] ?? '');
+        // Baris menjorok yang bukan blok baru adalah sambungan butir sebelumnya.
+        else if (/^\s{2,}\S/.test(current) && !/^\s*(```|>|[-*]\s)/.test(current)) items[items.length - 1] += ` ${current.trim()}`;
+        else break;
+        i++;
+      }
+      blocks.push(
+        <ol key={key++} start={Number(ordered[1])} className="my-2 list-decimal space-y-1 pl-6 text-sm leading-relaxed text-[#cfe9cf] marker:text-neon">
+          {items.map((it, n) => (
+            <li key={n} className="pl-1">
+              <Inline text={it} repo={repo} />
+            </li>
+          ))}
+        </ol>,
+      );
+      continue;
+    }
     if (/^\s*>/.test(line)) {
       const quote: string[] = [];
       while (i < lines.length && /^\s*>/.test(lines[i] ?? '')) {
@@ -162,7 +188,7 @@ export function MarkdownLite({ source, repo }: { source: string; repo?: Markdown
     while (
       i < lines.length &&
       (lines[i] ?? '').trim() !== '' &&
-      !/^\s*(```|>|[-*]\s+|#{1,6}\s+)/.test(lines[i] ?? '') &&
+      !/^\s*(```|>|[-*]\s+|1[.)]\s+|#{1,6}\s+)/.test(lines[i] ?? '') &&
       !HR.test(lines[i] ?? '') &&
       !isTableStart(lines, i)
     ) {
