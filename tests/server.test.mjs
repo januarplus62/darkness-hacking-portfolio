@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseReadme, findSection } from '../server/services/readme.mjs';
+import { describeLanguages, normalizeRepo } from '../server/services/github.mjs';
 import { parsePublicContributions, parseGraphqlCalendar } from '../server/services/contributions.mjs';
 import { createRefreshLimiter } from '../server/middleware/rateLimit.mjs';
 
@@ -37,6 +38,20 @@ describe('README parser', () => {
     expect(r.features).toBeNull();
     expect(r.installation).toBeNull();
     expect(r.technologies).toBeNull();
+  });
+  it('mengambil teknologi dari label tebal bila tidak ada heading-nya', () => {
+    const r = parseReadme('# X\n\n```\n**Teknologi:** salah\n```\n\n**Teknologi:** Python · FastAPI,\nsystemd.\n\nLain');
+    expect(r.technologies).toBe('Python · FastAPI, systemd.');
+    expect(parseReadme('# X\n\n**Catatan:** isi').technologies).toBeNull();
+  });
+  it('memakai bahasa dari GitHub hanya bila README tidak menuliskan teknologi', () => {
+    const repo = { name: 'x', full_name: 'a/x', html_url: 'https://github.com/a/x' };
+    const langs = { Shell: 300, Python: 698, CSS: 2 };
+    const list = 'Bahasa kode menurut GitHub:\n\n- Python (70%)\n- Shell (30%)\n- CSS (<1%)';
+    expect(normalizeRepo(repo, null, '# X', langs).readme.technologies).toBe(list);
+    expect(normalizeRepo(repo, null, README, langs).readme.technologies).toBe('- Python');
+    expect(describeLanguages(null)).toBeNull();
+    expect(describeLanguages({})).toBeNull();
   });
   it('findSection menangani README kosong', () => {
     expect(parseReadme('')).toEqual({ overview: null, features: null, installation: null, technologies: null });

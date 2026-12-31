@@ -51,7 +51,22 @@ export function normalizeProfile(p) {
   };
 }
 
-export function normalizeRepo(r, latestCommit, readme) {
+/** Daftar bahasa dari GitHub ({ Python: jumlahByte }) sebagai markdown; null bila tidak ada data. */
+export function describeLanguages(languages) {
+  const entries = Object.entries(languages ?? {}).filter(([, bytes]) => bytes > 0);
+  const total = entries.reduce((sum, [, bytes]) => sum + bytes, 0);
+  if (!total) return null;
+  const rows = entries
+    .sort((a, b) => b[1] - a[1])
+    .map(([name, bytes]) => {
+      const percent = Math.round((bytes / total) * 100);
+      return `- ${name} (${percent < 1 ? '<1' : percent}%)`;
+    });
+  return `Bahasa kode menurut GitHub:\n\n${rows.join('\n')}`;
+}
+
+export function normalizeRepo(r, latestCommit, readme, languages) {
+  const sections = parseReadme(readme);
   return {
     name: r.name,
     fullName: r.full_name,
@@ -70,16 +85,18 @@ export function normalizeRepo(r, latestCommit, readme) {
     url: r.html_url,
     cloneUrl: r.clone_url ?? `${r.html_url}.git`,
     latestCommit,
-    readme: parseReadme(readme),
+    // README yang tidak menuliskan teknologinya dilengkapi dengan data bahasa dari GitHub.
+    readme: { ...sections, technologies: sections.technologies ?? describeLanguages(languages) },
   };
 }
 
 async function fetchRepo(name) {
   const base = `/repos/${config.githubUser}/${name}`;
-  const [repo, commits, readme] = await Promise.all([
+  const [repo, commits, readme, languages] = await Promise.all([
     ghJson(base),
     ghJson(`${base}/commits?per_page=1`).catch(() => []),
     ghText(`${base}/readme`).catch(() => ''),
+    ghJson(`${base}/languages`).catch(() => null),
   ]);
   const c = Array.isArray(commits) ? commits[0] : null;
   const latestCommit = c
@@ -91,7 +108,7 @@ async function fetchRepo(name) {
         url: c.html_url,
       }
     : null;
-  return normalizeRepo(repo, latestCommit, readme);
+  return normalizeRepo(repo, latestCommit, readme, languages);
 }
 
 // ---- cache ---------------------------------------------------------------
