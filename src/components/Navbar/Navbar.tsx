@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { SoundControl } from '../Sound/SoundControl';
+import { useActiveSection } from '../../hooks/useActiveSection';
 import { useScrolled } from '../../hooks/useScrolled';
 
-export const SECTION_IDS = ['home', 'about', 'projects', 'contributions', 'contact'] as const;
+const SECTION_IDS = ['home', 'about', 'projects', 'contributions', 'contact'] as const;
 const LINKS: { id: (typeof SECTION_IDS)[number]; label: string }[] = [
   { id: 'home', label: 'HOME' },
   { id: 'about', label: 'ABOUT' },
@@ -18,7 +19,9 @@ function go(id: string) {
 }
 
 /** Navbar transparan di puncak halaman, berlatar gelap setelah digulir: smooth scroll, indikator section aktif, menu mobile, glassmorphism, neon hover. */
-export function Navbar({ active }: { active: string }) {
+export function Navbar() {
+  // Dibaca di sini, bukan di App, supaya perpindahan section tidak me-render ulang seluruh halaman.
+  const active = useActiveSection(SECTION_IDS);
   const [open, setOpen] = useState(false);
   const scrolled = useScrolled();
 

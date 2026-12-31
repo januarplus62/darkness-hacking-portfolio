@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePageVisible, usePerformanceTier, useReducedMotion } from '../../hooks/useMediaQueries';
+import { isScrolling } from '../../utils/scrollState';
 import { BODY_HEIGHT, REGIONS, SKELETON, buildBody, matchedCount, pose, rotateY, type Vec3 } from './bodyModel';
 
 const TURN_MS = 9000; // satu putaran 360°
@@ -162,7 +163,7 @@ export function BodyScan() {
     };
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
-      if (last && now - last < frameMs - 2) return;
+      if (last && (now - last < frameMs - 2 || isScrolling())) return;
       // Jam sendiri: animasi berlanjut dari posisi terakhir setelah dijeda.
       clock.current += last ? Math.min(now - last, 100) : 0;
       last = now;

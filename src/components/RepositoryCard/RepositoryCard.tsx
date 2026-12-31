@@ -4,6 +4,7 @@ import { BookOpen, Copy, Check, ExternalLink, Info, Star, GitFork, Eye, CircleDo
 import type { RepositoryData } from '../../types/github';
 import { cloneCommand, formatDate, formatNumber, NOT_AVAILABLE } from '../../utils/format';
 import { useReducedMotion } from '../../hooks/useMediaQueries';
+import { isScrolling } from '../../utils/scrollState';
 import { GlitchText } from '../Glitch/GlitchText';
 import { RepositoryModal } from './RepositoryModal';
 
@@ -39,7 +40,7 @@ export function RepositoryCard({ repo, loading }: { repo: RepositoryData | null;
   }
 
   const onMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (reduced) return;
+    if (reduced || isScrolling()) return;
     const r = e.currentTarget.getBoundingClientRect();
     rx.set((e.clientY - r.top) / r.height - 0.5);
     ry.set((e.clientX - r.left) / r.width - 0.5);

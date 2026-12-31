@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { usePageVisible, usePerformanceTier, useReducedMotion } from '../../hooks/useMediaQueries';
+import { isScrolling } from '../../utils/scrollState';
 
 const GLYPHS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEF<>/\\|{}[]$#%&';
 
 /** Matrix digital rain di canvas: kecepatan acak per kolom, kepadatan dikurangi di perangkat lemah, berhenti saat tidak terlihat di layar. */
-export function MatrixRain({ className = '' }: { className?: string }) {
+export function MatrixRain({ className = '', resolution = 1 }: { className?: string; resolution?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
   const tier = usePerformanceTier();
@@ -17,9 +18,9 @@ export function MatrixRain({ className = '' }: { className?: string }) {
     if (!ctx) return;
 
     const fontSize = tier === 'reduced' ? 18 : 14;
-    // 20 fps dan resolusi 1x: latar samar, jadi bedanya nyaris tak terlihat tetapi jauh lebih ringan.
+    // 20 fps dan resolusi paling tinggi 1x: latar samar, jadi bedanya nyaris tak terlihat tetapi jauh lebih ringan.
     const frameMs = 1000 / 20;
-    const dpr = 1;
+    const dpr = resolution;
     let columns: { y: number; speed: number }[] = [];
     let raf = 0;
     let last = 0;
@@ -41,7 +42,7 @@ export function MatrixRain({ className = '' }: { className?: string }) {
 
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw);
-      if (now - last < frameMs - 2) return;
+      if (now - last < frameMs - 2 || isScrolling()) return;
       last = now;
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
@@ -77,7 +78,7 @@ export function MatrixRain({ className = '' }: { className?: string }) {
       observer.disconnect();
       window.removeEventListener('resize', resize);
     };
-  }, [reduced, tier, visible]);
+  }, [reduced, tier, visible, resolution]);
 
   return (
     <canvas

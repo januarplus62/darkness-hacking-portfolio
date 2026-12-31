@@ -93,6 +93,12 @@ body {
   border: 1px solid rgba(57, 255, 20, 0.15);
 }
 
+/* Di luar hero latarnya hitam polos, jadi blur tidak terlihat tetapi memberatkan guliran. Jendela dan tooltip (role) tetap memakainya. */
+main section:not(#home) .glass:not([role]) {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
 /* Header: transparan di puncak halaman, berlatar gelap setelah digulir agar tidak bertumpuk dengan isi. */
 .header-bar {
   border-bottom: 1px solid transparent;
@@ -100,8 +106,6 @@ body {
 }
 .header-bar.is-scrolled {
   background: rgba(0, 0, 0, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border-bottom-color: rgba(57, 255, 20, 0.15);
 }
 

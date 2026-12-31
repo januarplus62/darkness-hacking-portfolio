@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Navbar, SECTION_IDS } from './components/Navbar/Navbar';
+import { Navbar } from './components/Navbar/Navbar';
 import { SoundProvider } from './components/Sound/SoundContext';
 import { Hero } from './components/Hero/Hero';
 import { BodyScan } from './components/BodyScan/BodyScan';
@@ -10,7 +10,6 @@ import { Contact } from './components/Contact/Contact';
 import { Footer } from './components/Footer/Footer';
 import { MatrixRain } from './components/MatrixRain/MatrixRain';
 import { GlitchText } from './components/Glitch/GlitchText';
-import { useActiveSection } from './hooks/useActiveSection';
 import { useGithub } from './hooks/useGithub';
 import { NOT_AVAILABLE } from './utils/format';
 import { scrollToInitialHash } from './utils/scrollToAnchor';
@@ -31,7 +30,6 @@ function Heading({ kicker, title }: { kicker: string; title: string }) {
 }
 
 function Shell() {
-  const active = useActiveSection(SECTION_IDS);
   const gh = useGithub();
   const snap = gh.snapshot;
   const contributionMeta = snap?.meta ?? null;
@@ -39,7 +37,7 @@ function Shell() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-black text-[#e6ffe6]">
-      <Navbar active={active} />
+      <Navbar />
       <main>
         <Hero />
 
@@ -77,7 +75,7 @@ function Shell() {
 
         <section id="projects" className="relative overflow-hidden px-4 py-24 md:px-6">
           <div className="pointer-events-none absolute inset-0 opacity-[0.08]">
-            <MatrixRain />
+            <MatrixRain resolution={0.5} />
           </div>
           <div className="relative mx-auto max-w-6xl">
             <Heading kicker="// 02 PROJECTS" title="MY PROJECTS" />

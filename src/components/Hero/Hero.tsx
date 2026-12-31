@@ -40,7 +40,6 @@ export function Hero() {
           x: reduced ? 0 : fogX,
           background:
             'radial-gradient(60% 40% at 20% 30%, rgba(0,212,255,0.12), transparent 70%), radial-gradient(50% 40% at 80% 70%, rgba(57,255,20,0.10), transparent 70%)',
-          filter: 'blur(24px)',
         }}
       />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black" />
