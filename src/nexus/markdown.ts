@@ -44,6 +44,14 @@ export function slugify(text: string): string {
     .replace(/\s/g, '-');
 }
 
+/** Tujuan tautan README: jangkar ke id dokumen, email/telepon apa adanya, path relatif ke repository asli. */
+export function resolveHref(href: string): { href: string; newTab: boolean } {
+  if (href.startsWith('#')) return { href: `#doc-${href.slice(1)}`, newTab: false };
+  if (/^(mailto|tel):/i.test(href)) return { href, newTab: false };
+  if (/^https?:\/\//.test(href)) return { href, newTab: true };
+  return { href: BLOB_BASE + href.replace(/^\.\//, ''), newTab: true };
+}
+
 /**
  * Mengubah README asli menjadi HTML aman: heading diberi id dan daftar isi,
  * gambar dan tautan relatif diarahkan ke repository asli, serta kode diberi highlight dan tombol salin.
@@ -70,13 +78,10 @@ export function renderDoc(markdown: string): RenderedDoc {
 
   root.querySelectorAll('a[href]').forEach((a) => {
     const href = a.getAttribute('href') ?? '';
-    if (href.startsWith('#')) {
-      a.setAttribute('href', `#doc-${href.slice(1)}`);
-    } else if (/^https?:\/\//.test(href)) {
-      a.setAttribute('target', '_blank');
-      a.setAttribute('rel', 'noopener noreferrer');
-    } else if (href) {
-      a.setAttribute('href', BLOB_BASE + href.replace(/^\.\//, ''));
+    if (!href) return;
+    const link = resolveHref(href);
+    a.setAttribute('href', link.href);
+    if (link.newTab) {
       a.setAttribute('target', '_blank');
       a.setAttribute('rel', 'noopener noreferrer');
     }

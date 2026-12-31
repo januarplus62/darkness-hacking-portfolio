@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Navbar, SECTION_IDS } from './components/Navbar/Navbar';
 import { SoundProvider } from './components/Sound/SoundContext';
 import { Hero } from './components/Hero/Hero';
@@ -11,6 +12,7 @@ import { GlitchText } from './components/Glitch/GlitchText';
 import { useActiveSection } from './hooks/useActiveSection';
 import { useGithub } from './hooks/useGithub';
 import { NOT_AVAILABLE } from './utils/format';
+import { scrollToInitialHash } from './utils/scrollToAnchor';
 
 const INTERESTS = ['Programming', 'Logic', 'Chess', 'Cybersecurity', 'Technology'];
 const PROJECT_NAMES = ['Nexus-Monitoring-Rumah', 'nexus-security'] as const;
@@ -61,6 +63,7 @@ function Shell() {
   const gh = useGithub();
   const snap = gh.snapshot;
   const contributionMeta = snap?.meta ?? null;
+  useEffect(() => scrollToInitialHash(), []);
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-black text-[#e6ffe6]">

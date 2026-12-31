@@ -8,6 +8,7 @@ import { useScrolled } from '../hooks/useScrolled';
 import { usePageVisible } from '../hooks/useMediaQueries';
 import type { RepositoryData, GithubSnapshot } from '../types/github';
 import { formatDate, formatNumber, NOT_AVAILABLE } from '../utils/format';
+import { scrollToAnchor, scrollToInitialHash } from '../utils/scrollToAnchor';
 import { renderDoc, type RenderedDoc } from './markdown';
 
 const BASE = import.meta.env.BASE_URL;
@@ -63,6 +64,21 @@ function onDocClick(e: MouseEvent<HTMLDivElement>) {
       btn.textContent = 'GAGAL';
       window.setTimeout(() => (btn.textContent = 'SALIN'), 1600);
     });
+}
+
+/** Tautan #jangkar: gambar lazy menggeser halaman saat gulir halus, jadi lompat langsung dan jaga posisinya. */
+function onAnchorClick(e: MouseEvent<HTMLDivElement>) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+  if (!link) return;
+  const id = decodeURIComponent(link.hash.slice(1));
+  if (!scrollToAnchor(id)) return;
+  e.preventDefault();
+  if (window.location.hash !== link.hash) window.history.pushState(null, '', link.hash);
+  // Seperti navigasi bawaan: Tab berikutnya melanjutkan dari bagian yang dituju.
+  const target = document.getElementById(id);
+  target?.setAttribute('tabindex', '-1');
+  target?.focus({ preventScroll: true });
 }
 
 function Header() {
@@ -216,6 +232,7 @@ function Documentation({ state }: { state: DocState }) {
       h.classList.add('glitch');
       h.setAttribute('data-text', h.textContent ?? '');
     });
+    scrollToInitialHash();
   }, [state]);
   const ids = useMemo(() => (state.status === 'ok' ? state.doc.toc.map((t) => t.id) : []), [state]);
   const active = useActiveHeading(ids);
@@ -300,7 +317,7 @@ export function NexusPage() {
   const state = useDocument();
   const repo = useProjectRepo();
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-black text-[#e6ffe6]">
+    <div className="relative min-h-screen overflow-x-clip bg-black text-[#e6ffe6]" onClick={onAnchorClick}>
       <Header />
       <main>
         <ProjectSection repo={repo} />
