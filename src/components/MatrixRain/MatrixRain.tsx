@@ -3,7 +3,7 @@ import { usePageVisible, usePerformanceTier, useReducedMotion } from '../../hook
 
 const GLYPHS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEF<>/\\|{}[]$#%&';
 
-/** Matrix digital rain di canvas: kecepatan acak per kolom, kepadatan dan FPS dikurangi di perangkat lemah. */
+/** Matrix digital rain di canvas: kecepatan acak per kolom, kepadatan dikurangi di perangkat lemah, berhenti saat tidak terlihat di layar. */
 export function MatrixRain({ className = '' }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
@@ -17,9 +17,9 @@ export function MatrixRain({ className = '' }: { className?: string }) {
     if (!ctx) return;
 
     const fontSize = tier === 'reduced' ? 18 : 14;
-    const fps = tier === 'reduced' ? 20 : 30;
-    const frameMs = 1000 / fps;
-    const dpr = Math.min(window.devicePixelRatio || 1, tier === 'reduced' ? 1 : 1.5);
+    // 20 fps dan resolusi 1x: latar samar, jadi bedanya nyaris tak terlihat tetapi jauh lebih ringan.
+    const frameMs = 1000 / 20;
+    const dpr = 1;
     let columns: { y: number; speed: number }[] = [];
     let raf = 0;
     let last = 0;
@@ -41,7 +41,7 @@ export function MatrixRain({ className = '' }: { className?: string }) {
 
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw);
-      if (now - last < frameMs) return;
+      if (now - last < frameMs - 2) return;
       last = now;
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
@@ -62,10 +62,19 @@ export function MatrixRain({ className = '' }: { className?: string }) {
     };
 
     resize();
-    if (visible) raf = requestAnimationFrame(draw);
+    // Observer mengatur loop langsung (tanpa state) supaya hujan berlanjut, bukan mulai ulang, saat terlihat lagi.
+    const observer = new IntersectionObserver((entries) => {
+      cancelAnimationFrame(raf);
+      // Rasio, bukan isIntersecting: kanvas yang hanya menyentuh tepi layar belum terlihat.
+      const onScreen = (entries.at(-1)?.intersectionRatio ?? 0) > 0;
+      canvas.style.visibility = onScreen ? '' : 'hidden'; // kanvas diam pun tetap membebani browser
+      if (visible && onScreen) raf = requestAnimationFrame(draw);
+    }, { rootMargin: '-64px 0px 0px' }); // bagian di balik header gelap dianggap tidak terlihat
+    observer.observe(canvas);
     window.addEventListener('resize', resize);
     return () => {
       cancelAnimationFrame(raf);
+      observer.disconnect();
       window.removeEventListener('resize', resize);
     };
   }, [reduced, tier, visible]);

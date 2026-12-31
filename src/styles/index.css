@@ -177,16 +177,22 @@ body {
   pointer-events: none;
 }
 
-/* Mechanical keyboard RGB */
-@keyframes rgb-cycle {
-  0% { border-color: #39ff14; box-shadow: 0 0 10px #39ff14; }
-  33% { border-color: #00d4ff; box-shadow: 0 0 10px #00d4ff; }
-  66% { border-color: #ff1f3d; box-shadow: 0 0 10px #ff1f3d; }
-  100% { border-color: #39ff14; box-shadow: 0 0 10px #39ff14; }
+/* Mechanical keyboard RGB: lapisan warna diam, hanya opacity yang berganti (ditangani compositor) */
+@keyframes key-glow {
+  0%, 100% { opacity: 1; }
+  33%, 66% { opacity: 0; }
 }
-.key-rgb {
-  animation: rgb-cycle 6s linear infinite;
+.key-glow {
+  opacity: 0;
+  animation: key-glow 6s linear infinite;
+  will-change: opacity;
 }
+.key-glow-green { opacity: 1; }
+.key-glow > span { border-color: var(--key-color); box-shadow: 0 0 10px var(--key-color); }
+.key-glow-green > span { --key-color: var(--color-neon); }
+.key-glow-blue > span { --key-color: var(--color-electric); }
+.key-glow-red > span { --key-color: var(--color-blood); }
+.keys-paused .key-glow { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
