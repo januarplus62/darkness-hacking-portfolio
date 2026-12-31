@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { SoundControl } from '../Sound/SoundControl';
+import { useScrolled } from '../../hooks/useScrolled';
 
 export const SECTION_IDS = ['home', 'about', 'projects', 'contributions', 'contact'] as const;
 const LINKS: { id: (typeof SECTION_IDS)[number]; label: string }[] = [
@@ -16,9 +17,10 @@ function go(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-/** Navbar transparan: smooth scroll, indikator section aktif, menu mobile, glassmorphism, neon hover. */
+/** Navbar transparan di puncak halaman, berlatar gelap setelah digulir: smooth scroll, indikator section aktif, menu mobile, glassmorphism, neon hover. */
 export function Navbar({ active }: { active: string }) {
   const [open, setOpen] = useState(false);
+  const scrolled = useScrolled();
 
   const handle = (id: string) => {
     setOpen(false);
@@ -27,57 +29,59 @@ export function Navbar({ active }: { active: string }) {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <nav aria-label="Navigasi utama" className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-6">
-        <button
-          type="button"
-          onClick={() => handle('home')}
-          className="font-display text-sm font-bold tracking-[0.2em] text-neon glow-text"
-        >
-          DH<span className="text-electric">//</span>JANUAR
-        </button>
-
-        <ul className="glass hidden items-center gap-1 rounded-full px-2 py-1 md:flex">
-          {LINKS.map((l) => {
-            const isActive = active === l.id;
-            return (
-              <li key={l.id}>
-                <button
-                  type="button"
-                  onClick={() => handle(l.id)}
-                  aria-current={isActive ? 'true' : undefined}
-                  className={`relative rounded-full px-3 py-1.5 font-mono text-xs tracking-wider transition hover:text-neon hover:shadow-[0_0_12px_rgba(57,255,20,0.4)] ${
-                    isActive ? 'text-neon' : 'text-ash'
-                  }`}
-                >
-                  {l.label}
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-indicator"
-                      className="absolute inset-x-2 -bottom-0.5 h-px bg-neon shadow-[0_0_8px_#39ff14]"
-                    />
-                  )}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-
-        <div className="flex items-center gap-2">
-          <div className="hidden md:block">
-            <SoundControl />
-          </div>
+      <div className={`header-bar ${scrolled ? 'is-scrolled' : ''}`}>
+        <nav aria-label="Navigasi utama" className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-6">
           <button
             type="button"
-            onClick={() => setOpen((o) => !o)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? 'Tutup menu' : 'Buka menu'}
-            className="glass flex h-9 w-9 items-center justify-center rounded-md text-neon md:hidden"
+            onClick={() => handle('home')}
+            className="font-display text-sm font-bold tracking-[0.2em] text-neon glow-text"
           >
-            {open ? <X size={18} /> : <Menu size={18} />}
+            DH<span className="text-electric">//</span>JANUAR
           </button>
-        </div>
-      </nav>
+
+          <ul className="glass hidden items-center gap-1 rounded-full px-2 py-1 md:flex">
+            {LINKS.map((l) => {
+              const isActive = active === l.id;
+              return (
+                <li key={l.id}>
+                  <button
+                    type="button"
+                    onClick={() => handle(l.id)}
+                    aria-current={isActive ? 'true' : undefined}
+                    className={`relative rounded-full px-3 py-1.5 font-mono text-xs tracking-wider transition hover:text-neon hover:shadow-[0_0_12px_rgba(57,255,20,0.4)] ${
+                      isActive ? 'text-neon' : 'text-ash'
+                    }`}
+                  >
+                    {l.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-indicator"
+                        className="absolute inset-x-2 -bottom-0.5 h-px bg-neon shadow-[0_0_8px_#39ff14]"
+                      />
+                    )}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="flex items-center gap-2">
+            <div className="hidden md:block">
+              <SoundControl />
+            </div>
+            <button
+              type="button"
+              onClick={() => setOpen((o) => !o)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? 'Tutup menu' : 'Buka menu'}
+              className="glass flex h-9 w-9 items-center justify-center rounded-md text-neon md:hidden"
+            >
+              {open ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
+        </nav>
+      </div>
 
       <AnimatePresence>
         {open && (
@@ -86,7 +90,7 @@ export function Navbar({ active }: { active: string }) {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="glass mx-4 rounded-lg p-4 md:hidden"
+            className="glass mx-4 mt-2 rounded-lg bg-black/95! p-4 md:hidden"
           >
             <ul className="flex flex-col gap-1">
               {LINKS.map((l) => (

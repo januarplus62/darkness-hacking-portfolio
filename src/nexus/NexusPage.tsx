@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUp, BookOpen, ExternalLink, GitBranch, Mail } from 'lucide-react';
 import { MatrixRain } from '../components/MatrixRain/MatrixRain';
 import { Footer } from '../components/Footer/Footer';
-import { useActiveSection } from '../hooks/useActiveSection';
+import { useActiveHeading } from '../hooks/useActiveHeading';
+import { useScrolled } from '../hooks/useScrolled';
 import { usePageVisible } from '../hooks/useMediaQueries';
 import type { RepositoryData, GithubSnapshot } from '../types/github';
 import { formatDate, formatNumber, NOT_AVAILABLE } from '../utils/format';
@@ -65,6 +66,7 @@ function onDocClick(e: MouseEvent<HTMLDivElement>) {
 }
 
 function Header() {
+  const scrolled = useScrolled();
   const links = [
     { label: 'HOME', href: '/' },
     { label: 'PROJECTS', href: '/#projects' },
@@ -72,7 +74,7 @@ function Header() {
     { label: 'DOKUMENTASI', href: '#dokumentasi' },
   ];
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className={`header-bar fixed inset-x-0 top-0 z-50 ${scrolled ? 'is-scrolled' : ''}`}>
       <nav aria-label="Navigasi halaman proyek" className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 md:px-6">
         <a href="/" className="font-display text-sm font-bold tracking-[0.2em] text-neon glow-text">
           DH<span className="text-electric">//</span>JANUAR
@@ -172,8 +174,21 @@ function ProjectSection({ repo }: { repo: RepositoryData | null }) {
 }
 
 function TableOfContents({ toc, active }: { toc: RenderedDoc['toc']; active: string }) {
+  const ref = useRef<HTMLElement>(null);
+  // Daftar isi punya gulir sendiri di desktop: jaga agar item aktif tetap terlihat tanpa menggeser halaman.
+  useEffect(() => {
+    const nav = ref.current;
+    const link = nav?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (!nav || !link || nav.scrollHeight <= nav.clientHeight) return;
+    const n = nav.getBoundingClientRect();
+    const l = link.getBoundingClientRect();
+    if (l.top < n.top + 16 || l.bottom > n.bottom - 16) {
+      nav.scrollTop += l.top - n.top - (nav.clientHeight - l.height) / 2;
+    }
+  }, [active]);
+
   return (
-    <nav aria-label="Daftar isi dokumentasi" className="glass rounded-lg p-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
+    <nav ref={ref} aria-label="Daftar isi dokumentasi" className="glass rounded-lg p-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
       <p className="mb-3 font-display text-xs tracking-[0.25em] text-electric">DAFTAR ISI</p>
       <ul className="space-y-1 font-mono text-xs">
         {toc.map((item) => (
@@ -203,7 +218,7 @@ function Documentation({ state }: { state: DocState }) {
     });
   }, [state]);
   const ids = useMemo(() => (state.status === 'ok' ? state.doc.toc.map((t) => t.id) : []), [state]);
-  const active = useActiveSection(ids);
+  const active = useActiveHeading(ids);
 
   return (
     <section id="dokumentasi" className="scroll-mt-24 px-4 py-16 md:px-6">

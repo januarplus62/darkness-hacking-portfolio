@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { IS_STATIC } from '../../services/github/client';
 import { RefreshCw, Wifi, WifiOff } from 'lucide-react';
 import type { ContributionData, ContributionDay, SnapshotMeta } from '../../types/github';
@@ -42,6 +42,13 @@ export function ContributionGraph({ contributions, meta, loading, refreshing, co
 
   // Susun per minggu (kolom). Hari pertama dimulai dari hari Minggu; sel kosong = null.
   const days = contributions?.days ?? [];
+  // Di layar sempit grid lebih lebar dari kartu: mulai dari bulan terbaru, bukan dari setahun lalu.
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const hasDays = days.length > 0;
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (hasDays && el) el.scrollLeft = el.scrollWidth;
+  }, [hasDays]);
   const weeks: (ContributionDay | null)[][] = [];
   if (days.length) {
     const firstDow = new Date(`${days[0]?.date}T00:00:00Z`).getUTCDay();
@@ -116,7 +123,7 @@ export function ContributionGraph({ contributions, meta, loading, refreshing, co
       ) : null}
       {error && <p className="mt-2 font-mono text-[11px] text-blood">Backend: {error}</p>}
 
-      <div className="relative mt-6 overflow-x-auto pb-2" role="region" aria-label="Grafik kontribusi" tabIndex={0}>
+      <div ref={scrollRef} className="relative mt-6 overflow-x-auto pb-2" role="region" aria-label="Grafik kontribusi" tabIndex={0}>
         {loading && !contributions ? (
           <div className="relative h-[120px] overflow-hidden rounded border border-electric/20 p-4 font-mono text-xs text-electric" role="status">
             <div className="scan-line" />
@@ -160,7 +167,7 @@ export function ContributionGraph({ contributions, meta, loading, refreshing, co
                 </div>
               ))}
             </div>
-            <div className="mt-3 flex items-center gap-2 font-mono text-[10px] text-ash">
+            <div className="sticky left-0 mt-3 flex w-max items-center gap-2 font-mono text-[10px] text-ash">
               Less
               {LEVEL_CLASS.map((c, i) => (
                 <span key={i} className={`inline-block h-[10px] w-[10px] rounded-[2px] border ${c}`} />
