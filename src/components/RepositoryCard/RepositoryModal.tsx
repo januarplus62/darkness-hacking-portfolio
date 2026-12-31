@@ -16,6 +16,7 @@ function Section({ title, body }: { title: string; body: string | null }) {
 
 /** Modal detail repository: semua data berasal dari GitHub API dan README asli. */
 export function RepositoryModal({ repo, onClose }: { repo: RepositoryData; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -23,6 +24,17 @@ export function RepositoryModal({ repo, onClose }: { repo: RepositoryData; onClo
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      // Tahan fokus di dalam jendela: dari elemen terakhir kembali ke pertama, dan sebaliknya.
+      const items = dialogRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex="0"]');
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      const inside = dialogRef.current.contains(active);
+      if (e.shiftKey ? active === first || !inside : active === last || !inside) {
+        e.preventDefault();
+        (e.shiftKey ? last : first)?.focus();
+      }
     };
     window.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
@@ -62,6 +74,7 @@ export function RepositoryModal({ repo, onClose }: { repo: RepositoryData; onClo
       onClick={onClose}
     >
       <motion.div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="repo-modal-title"

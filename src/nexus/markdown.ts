@@ -106,7 +106,7 @@ export function renderDoc(markdown: string): RenderedDoc {
     const wrap = doc.createElement('div');
     wrap.className = 'code-block';
     const label = (lang || 'text').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-    wrap.innerHTML = `<div class="code-head"><span>${label}</span><button type="button" data-copy class="copy-btn">SALIN</button></div><pre><code class="hljs">${highlighted}</code></pre>`;
+    wrap.innerHTML = `<div class="code-head"><span>${label}</span><button type="button" data-copy class="copy-btn">SALIN</button></div><pre tabindex="0" role="group" aria-label="Blok kode ${label}"><code class="hljs">${highlighted}</code></pre>`;
     pre.replaceWith(wrap);
   });
 

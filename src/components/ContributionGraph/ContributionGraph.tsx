@@ -68,6 +68,14 @@ export function ContributionGraph({ contributions, meta, loading, refreshing, co
   const lastYear = days.at(-1)?.date.slice(0, 4);
   const year = firstYear ? (firstYear === lastYear ? firstYear : `${firstYear}–${lastYear}`) : NOT_AVAILABLE;
   const conn = meta?.status ?? (error ? 'offline' : 'cached');
+  const busiest = days.reduce<ContributionDay | null>((top, d) => (!top || d.count > top.count ? d : top), null);
+  const graphSummary =
+    `Grafik kontribusi GitHub ${year}: ${total === null ? NOT_AVAILABLE : formatNumber(total)} kontribusi dalam setahun terakhir.` +
+    (busiest && busiest.count > 0 ? ` Terbanyak ${formatNumber(busiest.count)} pada ${dateLabel(busiest.date)}.` : '');
+  const showDay = (el: HTMLElement, d: ContributionDay) => {
+    const r = el.getBoundingClientRect();
+    setHover({ date: d.date, count: d.count, x: r.left + r.width / 2, y: r.top });
+  };
   const ConnIcon = conn === 'offline' ? WifiOff : Wifi;
 
   return (
@@ -108,7 +116,7 @@ export function ContributionGraph({ contributions, meta, loading, refreshing, co
       ) : null}
       {error && <p className="mt-2 font-mono text-[11px] text-blood">Backend: {error}</p>}
 
-      <div className="relative mt-6 overflow-x-auto pb-2">
+      <div className="relative mt-6 overflow-x-auto pb-2" role="region" aria-label="Grafik kontribusi" tabIndex={0}>
         {loading && !contributions ? (
           <div className="relative h-[120px] overflow-hidden rounded border border-electric/20 p-4 font-mono text-xs text-electric" role="status">
             <div className="scan-line" />
@@ -119,7 +127,7 @@ export function ContributionGraph({ contributions, meta, loading, refreshing, co
             {conn === 'offline' ? 'Data kontribusi belum tersedia dan belum ada cache. Coba REFRESH nanti.' : NOT_AVAILABLE}
           </p>
         ) : (
-          <div className="relative inline-block">
+          <div className="relative inline-block" role="img" aria-label={graphSummary}>
             <div className="relative h-4 font-mono text-[10px] text-ash">
               {visibleMarks.map((m) => (
                 <span key={`${m.col}-${m.label}`} className="absolute top-0" style={{ left: `${m.col * 15 + 34}px` }}>
@@ -139,20 +147,12 @@ export function ContributionGraph({ contributions, meta, loading, refreshing, co
                     const d = w[row] ?? null;
                     if (!d) return <span key={row} className="h-[12px] w-[12px]" />;
                     return (
-                      <button
-                        type="button"
+                      // Bukan <button>: sel hanya menampilkan keterangan (onClick supaya ketukan di HP juga memunculkannya).
+                      <span
                         key={row}
-                        aria-label={`${formatNumber(d.count)} contributions on ${dateLabel(d.date)}`}
-                        onMouseEnter={(e) => {
-                          const r = e.currentTarget.getBoundingClientRect();
-                          setHover({ date: d.date, count: d.count, x: r.left + r.width / 2, y: r.top });
-                        }}
+                        onMouseEnter={(e) => showDay(e.currentTarget, d)}
                         onMouseLeave={() => setHover(null)}
-                        onFocus={(e) => {
-                          const r = e.currentTarget.getBoundingClientRect();
-                          setHover({ date: d.date, count: d.count, x: r.left + r.width / 2, y: r.top });
-                        }}
-                        onBlur={() => setHover(null)}
+                        onClick={(e) => showDay(e.currentTarget, d)}
                         className={`h-[12px] w-[12px] rounded-[2px] border transition duration-150 hover:scale-150 hover:shadow-[0_0_12px_#39ff14] ${LEVEL_CLASS[d.level] ?? LEVEL_CLASS[0]}`}
                       />
                     );
@@ -174,8 +174,9 @@ export function ContributionGraph({ contributions, meta, loading, refreshing, co
       {hover && (
         <div
           role="tooltip"
-          className="glass pointer-events-none fixed z-[70] -translate-x-1/2 -translate-y-full rounded px-2 py-1 font-mono text-[11px] text-neon shadow-[0_0_12px_rgba(57,255,20,0.5)]"
-          style={{ left: hover.x, top: hover.y - 8 }}
+          className="glass pointer-events-none fixed z-[70] whitespace-nowrap -translate-x-1/2 -translate-y-full rounded px-2 py-1 font-mono text-[11px] text-neon shadow-[0_0_12px_rgba(57,255,20,0.5)]"
+          // Jaga setengah lebar keterangan (maks. ±8.5rem) agar tidak keluar dari tepi layar.
+          style={{ left: `clamp(8.5rem, ${hover.x}px, calc(100vw - 8.5rem))`, top: hover.y - 8 }}
         >
           <span className="text-white">{formatNumber(hover.count)} contributions</span> · {dateLabel(hover.date)}
         </div>

@@ -67,7 +67,7 @@ export function Anonymous() {
             transition={{ duration: 0.4, repeat: Infinity, repeatDelay: 1.6 }}
             className="h-full w-full"
           >
-            <img src={FIGURE_IMAGE} alt="" className="h-full w-full object-contain opacity-80" />
+            <img src={FIGURE_IMAGE} alt="" width={200} height={260} className="h-full w-full object-contain opacity-80" />
 
           </motion.div>
         </motion.div>
