@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Navbar, SECTION_IDS } from './components/Navbar/Navbar';
 import { SoundProvider } from './components/Sound/SoundContext';
 import { Hero } from './components/Hero/Hero';
+import { BodyScan } from './components/BodyScan/BodyScan';
 import { Profile } from './components/Profile/Profile';
 import { RepositoryCard } from './components/RepositoryCard/RepositoryCard';
 import { ContributionGraph } from './components/ContributionGraph/ContributionGraph';
@@ -25,35 +26,6 @@ function Heading({ kicker, title }: { kicker: string; title: string }) {
         <GlitchText text={title} as="span" />
       </h2>
       <div className="mt-3 h-px w-24 bg-gradient-to-r from-neon to-transparent" />
-    </div>
-  );
-}
-
-/** Blok WHO AM I dengan gaya terminal Linux dan efek hover pada tiap informasi. */
-function WhoAmI() {
-  const rows: [string, string][] = [
-    ['Name', 'Januar'],
-    ['Interest', 'Sins and Logic'],
-    ['Hobby', 'Chess'],
-    ['Personality', 'Anonymous Identity'],
-    ['Motto', '"Yang lainnya lu cari dewek"'],
-  ];
-  return (
-    <div className="glass neon-border rounded-lg p-5 font-mono text-sm">
-      <p className="text-electric">$ whoami</p>
-      <p className="mb-4 text-neon">januar</p>
-      <p className="text-electric">$ cat profile.txt</p>
-      <ul className="mb-4 space-y-1 py-1">
-        {rows.map(([k, v]) => (
-          <li key={k} className="rounded px-2 py-1 transition hover:bg-neon/10 hover:text-neon hover:shadow-[inset_2px_0_0_#39ff14]">
-            <span className="text-ash">{k}:</span> {v}
-          </li>
-        ))}
-      </ul>
-      <p className="text-electric">$ ./identity.sh</p>
-      <p className="mt-1 text-neon">
-        identity verified<span className="cursor-blink ml-1" />
-      </p>
     </div>
   );
 }
@@ -94,7 +66,7 @@ function Shell() {
               </div>
             </div>
             <div className="mt-12 grid gap-8 md:grid-cols-2">
-              <WhoAmI />
+              <BodyScan />
               <div>
                 <h3 className="mb-3 font-display text-sm tracking-[0.25em] text-electric">GITHUB PROFILE</h3>
                 <Profile profile={snap?.profile ?? null} loading={gh.loading} error={gh.error} />
