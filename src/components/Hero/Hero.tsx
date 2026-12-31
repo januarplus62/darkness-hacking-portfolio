@@ -32,7 +32,7 @@ export function Hero() {
 
   return (
     <section id="home" ref={ref} className="relative min-h-screen overflow-hidden bg-black">
-      <MatrixRain />
+      <MatrixRain density={0.5} resolution={0.75} />
       <motion.div
         aria-hidden="true"
         className="pointer-events-none absolute -inset-10 opacity-40"

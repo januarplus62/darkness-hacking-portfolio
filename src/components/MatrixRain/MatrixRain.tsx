@@ -5,7 +5,7 @@ import { isScrolling } from '../../utils/scrollState';
 const GLYPHS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEF<>/\\|{}[]$#%&';
 
 /** Matrix digital rain di canvas: kecepatan acak per kolom, kepadatan dikurangi di perangkat lemah, berhenti saat tidak terlihat di layar. */
-export function MatrixRain({ className = '', resolution = 1 }: { className?: string; resolution?: number }) {
+export function MatrixRain({ className = '', resolution = 1, density = 1 }: { className?: string; resolution?: number; density?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
   const tier = usePerformanceTier();
@@ -21,6 +21,7 @@ export function MatrixRain({ className = '', resolution = 1 }: { className?: str
     // 20 fps dan resolusi paling tinggi 1x: latar samar, jadi bedanya nyaris tak terlihat tetapi jauh lebih ringan.
     const frameMs = 1000 / 20;
     const dpr = resolution;
+    const spacing = fontSize / density; // density 0.5 = separuh jumlah kolom
     let columns: { y: number; speed: number }[] = [];
     let raf = 0;
     let last = 0;
@@ -31,7 +32,7 @@ export function MatrixRain({ className = '', resolution = 1 }: { className?: str
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.ceil(w / fontSize);
+      const count = Math.ceil(w / spacing);
       columns = Array.from({ length: count }, () => ({
         y: Math.random() * -h,
         speed: 0.5 + Math.random() * 1.8,
@@ -50,7 +51,7 @@ export function MatrixRain({ className = '', resolution = 1 }: { className?: str
       ctx.fillRect(0, 0, w, h);
       ctx.font = `${fontSize}px "JetBrains Mono", monospace`;
       columns.forEach((col, i) => {
-        const x = i * fontSize;
+        const x = i * spacing;
         const glyph = GLYPHS[Math.floor(Math.random() * GLYPHS.length)] ?? '0';
         const bright = Math.random() > 0.97;
         ctx.fillStyle = bright ? '#e6ffe6' : '#39ff14';
@@ -78,7 +79,7 @@ export function MatrixRain({ className = '', resolution = 1 }: { className?: str
       observer.disconnect();
       window.removeEventListener('resize', resize);
     };
-  }, [reduced, tier, visible, resolution]);
+  }, [reduced, tier, visible, resolution, density]);
 
   return (
     <canvas
