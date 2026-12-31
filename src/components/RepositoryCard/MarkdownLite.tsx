@@ -19,8 +19,36 @@ function tableCells(line: string): string[] {
     .map((c) => c.trim().replace(/\\\|/g, '|'));
 }
 
-/** Renderer markdown minimal dan aman (tanpa HTML mentah): kode, daftar, tabel, kutipan, garis, heading, paragraf. */
-export function MarkdownLite({ source }: { source: string }) {
+/** Catatan gaya GitHub: "> [!NOTE]" di baris pertama kutipan. */
+const CALLOUT = /^\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$/i;
+const CALLOUT_STYLE: Record<string, { label: string; box: string; title: string }> = {
+  NOTE: { label: 'CATATAN', box: 'border-electric bg-electric/5', title: 'text-electric' },
+  TIP: { label: 'TIPS', box: 'border-neon bg-neon/5', title: 'text-neon' },
+  IMPORTANT: { label: 'PENTING', box: 'border-electric bg-electric/5', title: 'text-electric' },
+  WARNING: { label: 'PERINGATAN', box: 'border-blood bg-blood/5', title: 'text-blood' },
+  CAUTION: { label: 'AWAS', box: 'border-blood bg-blood/5', title: 'text-blood' },
+};
+
+/** Repository asal README, untuk melengkapi path relatif gambar dan tautan. */
+export interface MarkdownRepo {
+  fullName: string;
+  branch: string;
+}
+
+/** URL aman, atau null bila skemanya tidak diizinkan atau path relatif tidak punya repository asal. */
+function resolveUrl(url: string, kind: 'image' | 'link', repo?: MarkdownRepo): string | null {
+  if (/^https?:\/\//i.test(url)) return url;
+  if (kind === 'link' && /^mailto:/i.test(url)) return url;
+  if (!repo || /^[a-z][a-z\d+.-]*:/i.test(url) || url.startsWith('//')) return null;
+  if (url.startsWith('#')) return kind === 'link' ? `https://github.com/${repo.fullName}${url}` : null;
+  const path = url.replace(/^(\.?\/)+/, '');
+  return kind === 'image'
+    ? `https://raw.githubusercontent.com/${repo.fullName}/${repo.branch}/${path}`
+    : `https://github.com/${repo.fullName}/blob/${repo.branch}/${path}`;
+}
+
+/** Renderer markdown minimal dan aman (tanpa HTML mentah): kode, daftar, tabel, kutipan, catatan, gambar, garis, heading, paragraf. */
+export function MarkdownLite({ source, repo }: { source: string; repo?: MarkdownRepo }) {
   const blocks: ReactNode[] = [];
   const lines = source.split('\n');
   let i = 0;
@@ -62,7 +90,7 @@ export function MarkdownLite({ source }: { source: string }) {
               <tr>
                 {head.map((c, n) => (
                   <th key={n} scope="col" className="border border-neon/20 bg-neon/10 px-2 py-1.5 font-mono text-xs text-white">
-                    <Inline text={c} />
+                    <Inline text={c} repo={repo} />
                   </th>
                 ))}
               </tr>
@@ -72,7 +100,7 @@ export function MarkdownLite({ source }: { source: string }) {
                 <tr key={m}>
                   {head.map((_, n) => (
                     <td key={n} className="border border-neon/20 px-2 py-1.5 align-top">
-                      <Inline text={r[n] ?? ''} />
+                      <Inline text={r[n] ?? ''} repo={repo} />
                     </td>
                   ))}
                 </tr>
@@ -93,7 +121,7 @@ export function MarkdownLite({ source }: { source: string }) {
         <ul key={key++} className="my-2 list-none space-y-1">
           {items.map((it, n) => (
             <li key={n} className="before:mr-2 before:text-neon before:content-['>']">
-              <Inline text={it} />
+              <Inline text={it} repo={repo} />
             </li>
           ))}
         </ul>,
@@ -106,9 +134,13 @@ export function MarkdownLite({ source }: { source: string }) {
         quote.push((lines[i] ?? '').replace(/^\s*>\s?/, ''));
         i++;
       }
+      const type = CALLOUT.exec(quote[0] ?? '')?.[1]?.toUpperCase();
+      const callout = type ? CALLOUT_STYLE[type] : undefined;
+      if (callout) quote.shift();
       blocks.push(
-        <blockquote key={key++} className="my-2 border-l-2 border-blood bg-blood/5 px-3 py-1">
-          <MarkdownLite source={quote.join('\n')} />
+        <blockquote key={key++} className={`my-2 border-l-2 px-3 py-1 ${callout?.box ?? 'border-blood bg-blood/5'}`}>
+          {callout && <p className={`mt-1 font-mono text-xs font-bold tracking-widest ${callout.title}`}>{callout.label}</p>}
+          <MarkdownLite source={quote.join('\n')} repo={repo} />
         </blockquote>,
       );
       continue;
@@ -116,7 +148,7 @@ export function MarkdownLite({ source }: { source: string }) {
     if (/^#{1,6}\s+/.test(line)) {
       blocks.push(
         <p key={key++} className="mt-3 font-display text-xs tracking-widest text-electric">
-          <Inline text={line.replace(/^#{1,6}\s+/, '').toUpperCase()} />
+          <Inline text={line.replace(/^#{1,6}\s+/, '').toUpperCase()} repo={repo} />
         </p>,
       );
       i++;
@@ -139,24 +171,30 @@ export function MarkdownLite({ source }: { source: string }) {
     }
     blocks.push(
       <p key={key++} className="my-2 text-sm leading-relaxed text-[#cfe9cf]">
-        <Inline text={para.join(' ')} />
+        <Inline text={para.join(' ')} repo={repo} />
       </p>,
     );
   }
   return <Fragment>{blocks}</Fragment>;
 }
 
-/** Bold, inline code, dan tautan http(s). Teks selain itu ditampilkan apa adanya (React escape otomatis). */
-function Inline({ text }: { text: string }) {
-  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g);
+/** Bold, inline code, gambar, dan tautan. Teks selain itu ditampilkan apa adanya (React escape otomatis). */
+function Inline({ text, repo }: { text: string; repo?: MarkdownRepo }) {
+  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*|!?\[[^\]]*\]\([^)\s]+\))/g);
   return (
     <>
       {parts.map((p, i) => {
         if (/^`[^`]+`$/.test(p)) return <code key={i} className="rounded bg-neon/10 px-1 font-mono text-xs text-neon">{p.slice(1, -1)}</code>;
         if (/^\*\*[^*]+\*\*$/.test(p)) return <strong key={i} className="text-white">{p.slice(2, -2)}</strong>;
-        const link = /^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/.exec(p);
-        if (link) return <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer" className="text-electric underline">{link[1]}</a>;
-        return <Fragment key={i}>{p}</Fragment>;
+        const media = /^(!?)\[([^\]]*)\]\(([^)\s]+)\)$/.exec(p);
+        if (!media) return <Fragment key={i}>{p}</Fragment>;
+        const label = media[2] ?? '';
+        const url = resolveUrl(media[3] ?? '', media[1] ? 'image' : 'link', repo);
+        if (!url) return <Fragment key={i}>{label}</Fragment>;
+        if (media[1]) {
+          return <img key={i} src={url} alt={label} loading="lazy" decoding="async" className="my-2 h-auto max-w-full rounded border border-neon/20" />;
+        }
+        return <a key={i} href={url} target="_blank" rel="noopener noreferrer" className="text-electric underline">{label}</a>;
       })}
     </>
   );

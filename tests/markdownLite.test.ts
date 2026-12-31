@@ -27,4 +27,20 @@ describe('MarkdownLite', () => {
     expect(out).not.toContain('<table');
     expect(out).toContain('a | b &lt;script&gt;');
   });
+  it('mengubah catatan GitHub, gambar, dan tautan relatif', () => {
+    const repo = { fullName: 'a/b', branch: 'main' };
+    const out = renderToStaticMarkup(
+      createElement(MarkdownLite, { source: '> [!NOTE]\n> Isi\n\n![Alur](docs/x.svg)\n\n[Panduan](./docs/A.md)', repo }),
+    );
+    expect(out).toContain('CATATAN');
+    expect(out).not.toContain('[!NOTE]');
+    expect(out).toContain('src="https://raw.githubusercontent.com/a/b/main/docs/x.svg"');
+    expect(out).toContain('alt="Alur"');
+    expect(out).toContain('href="https://github.com/a/b/blob/main/docs/A.md"');
+  });
+  it('tidak membuat tautan atau gambar dari skema berbahaya', () => {
+    const out = html('[klik](javascript:alert) ![g](data:text/html,x)');
+    expect(out).not.toMatch(/href|src|javascript:|data:/);
+    expect(out).toContain('klik');
+  });
 });

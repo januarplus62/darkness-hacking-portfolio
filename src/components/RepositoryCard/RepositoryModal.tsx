@@ -3,13 +3,13 @@ import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import type { RepositoryData } from '../../types/github';
 import { formatDateTime, formatNumber, NOT_AVAILABLE } from '../../utils/format';
-import { MarkdownLite } from './MarkdownLite';
+import { MarkdownLite, type MarkdownRepo } from './MarkdownLite';
 
-function Section({ title, body }: { title: string; body: string | null }) {
+function Section({ title, body, repo }: { title: string; body: string | null; repo: MarkdownRepo }) {
   return (
     <section className="mt-5">
       <h3 className="font-display text-xs tracking-[0.25em] text-electric">{title}</h3>
-      {body ? <MarkdownLite source={body} /> : <p className="mt-2 font-mono text-xs text-ash">{NOT_AVAILABLE}</p>}
+      {body ? <MarkdownLite source={body} repo={repo} /> : <p className="mt-2 font-mono text-xs text-ash">{NOT_AVAILABLE}</p>}
     </section>
   );
 }
@@ -45,6 +45,7 @@ export function RepositoryModal({ repo, onClose }: { repo: RepositoryData; onClo
     };
   }, [onClose]);
 
+  const source: MarkdownRepo = { fullName: repo.fullName, branch: repo.defaultBranch ?? 'main' };
   const rows: [string, string][] = [
     ['Full name', repo.fullName],
     ['Language', repo.language ?? NOT_AVAILABLE],
@@ -127,10 +128,10 @@ export function RepositoryModal({ repo, onClose }: { repo: RepositoryData; onClo
           )}
         </div>
 
-        <Section title="README OVERVIEW" body={repo.readme.overview} />
-        <Section title="FEATURES" body={repo.readme.features} />
-        <Section title="INSTALLATION" body={repo.readme.installation} />
-        <Section title="TECHNOLOGIES USED" body={repo.readme.technologies} />
+        <Section title="README OVERVIEW" body={repo.readme.overview} repo={source} />
+        <Section title="FEATURES" body={repo.readme.features} repo={source} />
+        <Section title="INSTALLATION" body={repo.readme.installation} repo={source} />
+        <Section title="TECHNOLOGIES USED" body={repo.readme.technologies} repo={source} />
       </motion.div>
     </motion.div>
   );
